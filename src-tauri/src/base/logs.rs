@@ -74,7 +74,7 @@ fn folder(source: LogSource) -> Option<PathBuf> {
 fn is_log_file(source: LogSource, name: &str) -> bool {
     let lower = name.to_ascii_lowercase();
     match source {
-        LogSource::App => lower.starts_with("alxs-rl-mod.log"),
+        LogSource::App => lower.starts_with("rshift.log"),
         LogSource::Game => lower.starts_with("launch") && lower.ends_with(".log"),
     }
 }
@@ -143,7 +143,7 @@ fn app_level(token: &str) -> Option<LogLevel> {
     }
 }
 
-/// `2026-09-27T08:52:43.785533Z  INFO alxs_rl_mod_lib::maps::session: message`
+/// `2026-09-27T08:52:43.785533Z  INFO rshift_lib::maps::session: message`
 pub fn parse_app_line(line: &str) -> Option<LogLine> {
     let mut parts = line.splitn(2, char::is_whitespace);
     let time = parts.next()?;
@@ -264,7 +264,7 @@ pub const RETENTION_DAYS: u64 = 30;
 
 /// App log files other than today's (the one being written stays).
 fn removable_app_logs(dir: &Path) -> Vec<LogFileInfo> {
-    let today = format!("alxs-rl-mod.log.{}", chrono::Utc::now().format("%Y-%m-%d"));
+    let today = format!("rshift.log.{}", chrono::Utc::now().format("%Y-%m-%d"));
     list(LogSource::App, dir)
         .into_iter()
         .filter(|f| f.name != today)
@@ -315,11 +315,11 @@ mod tests {
     #[test]
     fn parses_app_lines() {
         let l = parse_app_line(
-            "2026-09-27T08:52:43.785533Z  INFO alxs_rl_mod_lib::maps::session: leftover map files removed",
+            "2026-09-27T08:52:43.785533Z  INFO rshift_lib::maps::session: leftover map files removed",
         )
         .unwrap();
         assert_eq!(l.level, LogLevel::Info);
-        assert_eq!(l.target.as_deref(), Some("alxs_rl_mod_lib::maps::session"));
+        assert_eq!(l.target.as_deref(), Some("rshift_lib::maps::session"));
         assert_eq!(l.message, "leftover map files removed");
         let w = parse_app_line("2026-09-27T08:52:43Z  WARN x::y: could not: persist").unwrap();
         assert_eq!(
@@ -368,7 +368,7 @@ mod tests {
 
     #[test]
     fn only_known_log_files_are_listed() {
-        assert!(is_log_file(LogSource::App, "alxs-rl-mod.log.2026-09-27"));
+        assert!(is_log_file(LogSource::App, "rshift.log.2026-09-27"));
         assert!(is_log_file(
             LogSource::Game,
             "Launch-backup-2026.09.27-10.38.32.log"

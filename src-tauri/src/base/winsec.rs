@@ -18,6 +18,7 @@ pub enum SmartAppControl {
 }
 
 /// `VerifiedAndReputablePolicyState`: 0 off, 1 on, 2 evaluation.
+#[allow(dead_code)] // windows-only caller; non-Windows builds keep it for tests
 fn from_policy_state(value: Option<u32>) -> SmartAppControl {
     match value {
         Some(0) => SmartAppControl::Off,

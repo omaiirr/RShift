@@ -1,6 +1,6 @@
-# ALXS-RL-Mod — project instructions
+# RShift — project instructions (Linux fork of ALXS-RL-Mod)
 
-Desktop app (Tauri 2 + React 19 + Bun) to customise Rocket League: item swaps,
+Desktop app (Tauri 2 + React 19 + npm; upstream used Bun) to customise Rocket League on Linux: item swaps,
 colour palette, custom decals, presets, map library, match tracker.
 **Read `docs/ARCHITECTURE.md` before changing anything** — it is the contract
 between modules (IPC command names, write layer, conventions).
@@ -42,9 +42,10 @@ between modules (IPC command names, write layer, conventions).
 
 ## Commands
 
-- `bun install` then `bun run app` (Tauri dev) · `bun run prod` (installer)
-- Personal edition (local only): `bun run app:personal` · `bun run prod:personal`
-- `bun run typecheck` · `bun run lint` · `cd src-tauri && cargo test` (also `--features personal`)
+- `npm install` then `npm run app` (Tauri dev) · `npm run prod` (Linux bundle)
+- Personal edition (local only): `npm run app:personal` · `npm run prod:personal`
+- `npm run typecheck` · `npm run lint` · `cd src-tauri && cargo test` (also `--features personal`)
+- Linux fork notes: app data in `~/.local/share/rshift/`, config in `~/.config/rshift/` (`base::paths`); install detection (`game::install`) is manual → Epic (native + Wine-prefix `*.item`, Windows paths resolved against `drive_c`) → Heroic (`legendaryConfig/legendary/installed.json`, `GamesConfig/Sugar.json`, then a bounded `CookedPCConsole` scan of `defaultInstallPath` — Heroic's recorded `install_path` can be stale after a drive move, so candidates are always validated) → Steam (VDF) → Lutris probe; detection is memoised per process. The standalone binary must be built with `npx tauri build --no-bundle` (the CLI enables Tauri's `custom-protocol` feature, which embeds `dist/`; a plain `cargo build --release` silently produces a *dev* binary that expects Vite on `127.0.0.1:1420` and shows “Could not connect to 127.0.0.1”); updater plugin registered on Windows release builds only (no signed Linux endpoint yet — never point it at upstream releases); `/multi` and `/replays` hidden from nav for MVP (routes kept). See `NOTICE.md`.
 
 ## Game-format knowledge
 

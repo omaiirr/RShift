@@ -4,7 +4,7 @@
 //! `cargo run --release --example asset_probe -- <keys.txt> imports|exports|props|tex <pkg>...`
 //! `cargo run --release --example asset_probe -- <keys.txt> index <CookedPCConsole> <out.tsv>`
 
-use alxs_rl_mod_lib::upk::{keys::KeyRing, texture, thumbs, Package};
+use rshift_lib::upk::{keys::KeyRing, texture, thumbs, Package};
 
 fn path_of(pkg: &Package, mut index: i32) -> String {
     let mut parts = Vec::new();
@@ -71,7 +71,7 @@ fn main() {
             let mut buf = vec![0u8; 64 * 1024];
             let n = f.read(&mut buf).unwrap_or(0);
             buf.truncate(n);
-            let summary = match alxs_rl_mod_lib::upk::summary::PackageSummary::parse(&buf) {
+            let summary = match rshift_lib::upk::summary::PackageSummary::parse(&buf) {
                 Ok(s) => s,
                 // Large summaries (many chunks) do not fit in 64 KB: read it all.
                 Err(_) => {
@@ -79,7 +79,7 @@ fn main() {
                         failed += 1;
                         continue;
                     };
-                    match alxs_rl_mod_lib::upk::summary::PackageSummary::parse(&full) {
+                    match rshift_lib::upk::summary::PackageSummary::parse(&full) {
                         Ok(s) => {
                             buf = full;
                             s

@@ -3,7 +3,7 @@
 //! "Bad export index" crash.
 //!
 //! `cargo run --example rename_probe -- <cooked dir> <source.upk> <target.upk>`
-use alxs_rl_mod_lib::upk::{
+use rshift_lib::upk::{
     crypto, keys::KeyRing, names::NameTable, summary::PackageSummary, tables,
 };
 
@@ -37,13 +37,13 @@ fn main() {
     .unwrap();
     let ring = KeyRing::from_text(&keys_txt, None);
     let bytes = std::fs::read(cooked.join(&source)).unwrap();
-    let rules = alxs_rl_mod_lib::swap::rules::derive_rules(
-        alxs_rl_mod_lib::catalog::Slot::Wheels,
+    let rules = rshift_lib::swap::rules::derive_rules(
+        rshift_lib::catalog::Slot::Wheels,
         &source,
         &target,
     );
     println!("rules: {rules:?}");
-    let out = alxs_rl_mod_lib::upk::rename_package(&bytes, &rules, &ring, None).unwrap();
+    let out = rshift_lib::upk::rename_package(&bytes, &rules, &ring, None).unwrap();
     let (n0, i0, e0, p0, s) = dump(&bytes, &ring);
     let (n1, i1, e1, p1, _) = dump(&out, &ring);
     println!("names={} imports={} exports={} name_end={} import_off={} export_off={} depends_off={} region_start={}",

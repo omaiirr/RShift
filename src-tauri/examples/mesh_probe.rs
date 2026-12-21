@@ -4,7 +4,7 @@
 //!   StaticMesh (sections, UV ranges, wheel bones);
 //! - `mesh_probe <cooked dir> <package> <name | class | #index> <dump.bin>`:
 //!   writes that export's serial bytes plus `.names.txt` / `.objects.txt`.
-use alxs_rl_mod_lib::upk::{keys::KeyRing, Package};
+use rshift_lib::upk::{keys::KeyRing, Package};
 
 fn main() {
     let mut args = std::env::args().skip(1);
@@ -30,7 +30,7 @@ fn main() {
     );
     let body = pkg.body().unwrap();
     if want.as_deref() == Some("--meshes") {
-        use alxs_rl_mod_lib::upk::{skeletal_mesh, static_mesh};
+        use rshift_lib::upk::{skeletal_mesh, static_mesh};
         for e in &pkg.exports {
             let t = std::time::Instant::now();
             let (mats, lod, bones) = match pkg.class_of(e) {

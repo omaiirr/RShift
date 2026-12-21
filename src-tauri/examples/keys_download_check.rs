@@ -1,6 +1,6 @@
 //! Dev probe: downloads the community key list with the app's validation and
 //! compares it with the local keys.txt.
-use alxs_rl_mod_lib::upk::keys;
+use rshift_lib::upk::keys;
 
 fn main() {
     let incoming = tauri::async_runtime::block_on(keys::download_community()).unwrap();

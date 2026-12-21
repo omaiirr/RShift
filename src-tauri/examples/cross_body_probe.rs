@@ -3,7 +3,7 @@
 //! product id (`ProductAssetReferenceBody_TA.ProductID`), `BodySettings`.
 //! `cargo run --release --example cross_body_probe -- <keys.txt> <pkg>...`
 
-use alxs_rl_mod_lib::upk::{keys::KeyRing, material, props, reader::read_i32, Package};
+use rshift_lib::upk::{keys::KeyRing, material, props, reader::read_i32, Package};
 
 fn path_of(pkg: &Package, mut index: i32) -> String {
     let mut parts = Vec::new();
@@ -89,7 +89,7 @@ fn open_header(path: &std::path::Path, ring: &KeyRing) -> Option<Package> {
     let mut buf = vec![0u8; 64 * 1024];
     let n = f.read(&mut buf).ok()?;
     buf.truncate(n);
-    let summary = alxs_rl_mod_lib::upk::summary::PackageSummary::parse(&buf).ok()?;
+    let summary = rshift_lib::upk::summary::PackageSummary::parse(&buf).ok()?;
     if summary.total_header_size > buf.len() {
         let mut rest = vec![0u8; summary.total_header_size - buf.len()];
         f.read_exact(&mut rest).ok()?;
@@ -236,7 +236,7 @@ fn main() {
     if args.first().map(String::as_str) == Some("build") {
         // build <cooked> <target key> <out dir> [art.png zones.png]: runs the
         // decal pipeline like the app (nothing is written to the game).
-        use alxs_rl_mod_lib::decals::{cross_body, pipeline, targets};
+        use rshift_lib::decals::{cross_body, pipeline, targets};
         let cooked = std::path::PathBuf::from(&args[1]);
         let (spec, target) = targets::DONORS
             .iter()
@@ -260,7 +260,7 @@ fn main() {
             bytes = r.package;
         }
         let stock = std::fs::read(cooked.join(target.file_name())).expect("stock target");
-        let key = alxs_rl_mod_lib::upk::rename::package_key(&stock, &ring);
+        let key = rshift_lib::upk::rename::package_key(&stock, &ring);
         let swap = pipeline::build_hybrid(
             bytes,
             &ring,
@@ -269,7 +269,7 @@ fn main() {
             &art,
             &zones,
             &|name: &str, offset: u64, len: usize| {
-                alxs_rl_mod_lib::game::tfc::read_range(&cooked, name, offset, len)
+                rshift_lib::game::tfc::read_range(&cooked, name, offset, len)
             },
         )
         .expect("build");
@@ -295,7 +295,7 @@ fn main() {
         let bytes = std::fs::read(&args[1]).expect("read");
         let pkg = Package::open(bytes, &ring).expect("open");
         let body = pkg.body().expect("body");
-        let refs = alxs_rl_mod_lib::upk::tables::name_ref_offsets(&pkg.header, &pkg.summary)
+        let refs = rshift_lib::upk::tables::name_ref_offsets(&pkg.header, &pkg.summary)
             .expect("refs");
         let header: std::collections::HashSet<i32> = refs
             .iter()
@@ -326,7 +326,7 @@ fn main() {
     if args.first().map(String::as_str) == Some("labels") {
         // labels <dir> <asset prefix>...: in-game names (EN / FR).
         let products =
-            alxs_rl_mod_lib::catalog::game_db::read(std::path::Path::new(&args[1]), &ring)
+            rshift_lib::catalog::game_db::read(std::path::Path::new(&args[1]), &ring)
                 .expect("coalesced");
         for p in products {
             let a = p.asset.to_lowercase();

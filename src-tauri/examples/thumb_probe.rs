@@ -3,7 +3,7 @@
 
 use std::path::Path;
 
-use alxs_rl_mod_lib::upk::{keys::KeyRing, texture, thumbs, Package};
+use rshift_lib::upk::{keys::KeyRing, texture, thumbs, Package};
 
 fn main() {
     let mut args = std::env::args().skip(1);

@@ -3,9 +3,9 @@
 //! recolour, then checks and PNG previews in `out`.
 use std::path::Path;
 
-use alxs_rl_mod_lib::swap::texture_color;
-use alxs_rl_mod_lib::upk::recolor::{recolor_patch, ColorMode, Target};
-use alxs_rl_mod_lib::upk::{chunks, keys::KeyRing, texture, Package};
+use rshift_lib::swap::texture_color;
+use rshift_lib::upk::recolor::{recolor_patch, ColorMode, Target};
+use rshift_lib::upk::{chunks, keys::KeyRing, texture, Package};
 
 fn main() {
     let mut args = std::env::args().skip(1);

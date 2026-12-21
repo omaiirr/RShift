@@ -9,10 +9,10 @@
 //! - `cargo run --example paint_probe -- find <package> <needle>...` prints
 //!   every offset of each ASCII needle in the decompressed stream, with the
 //!   floats that follow it.
-use alxs_rl_mod_lib::upk::chunks::{self, ChunkMap};
-use alxs_rl_mod_lib::upk::names::NameTable;
-use alxs_rl_mod_lib::upk::props;
-use alxs_rl_mod_lib::upk::reader::{read_i32, read_u32};
+use rshift_lib::upk::chunks::{self, ChunkMap};
+use rshift_lib::upk::names::NameTable;
+use rshift_lib::upk::props;
+use rshift_lib::upk::reader::{read_i32, read_u32};
 
 fn f32_at(buf: &[u8], pos: usize) -> f32 {
     f32::from_bits(read_u32(buf, pos).unwrap_or(0))
@@ -144,7 +144,7 @@ fn main() {
                 "/resources/keys/keys.txt"
             ))
             .unwrap_or_default();
-            let ring = alxs_rl_mod_lib::upk::KeyRing::from_text(&keys, None);
+            let ring = rshift_lib::upk::KeyRing::from_text(&keys, None);
             let mut entries: Vec<_> = std::fs::read_dir(&path)
                 .unwrap()
                 .flatten()
@@ -160,7 +160,7 @@ fn main() {
                 let Ok(bytes) = std::fs::read(&p) else {
                     continue;
                 };
-                let Ok(pkg) = alxs_rl_mod_lib::upk::Package::open(bytes, &ring) else {
+                let Ok(pkg) = rshift_lib::upk::Package::open(bytes, &ring) else {
                     println!("(unopenable) {}", p.display());
                     continue;
                 };
@@ -187,14 +187,14 @@ fn main() {
                 "/resources/keys/keys.txt"
             ))
             .unwrap_or_default();
-            let ring = alxs_rl_mod_lib::upk::KeyRing::from_text(&keys, None);
-            let pkg = alxs_rl_mod_lib::upk::Package::open(std::fs::read(&path).unwrap(), &ring)
+            let ring = rshift_lib::upk::KeyRing::from_text(&keys, None);
+            let pkg = rshift_lib::upk::Package::open(std::fs::read(&path).unwrap(), &ring)
                 .expect("open");
             if rest.first().map(String::as_str) == Some("--who") {
                 // Where exports with these exact names live (class + outer).
                 // `in:<Name>` lists the children of exports named <Name>
                 // (e.g. the properties of a class or struct).
-                let outer_of = |e: &alxs_rl_mod_lib::upk::tables::Export| {
+                let outer_of = |e: &rshift_lib::upk::tables::Export| {
                     usize::try_from(e.outer - 1)
                         .ok()
                         .and_then(|i| pkg.exports.get(i))

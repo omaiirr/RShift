@@ -1,7 +1,7 @@
 //! Dev probe: header-only open of packages (as the catalog does) vs full open.
 use std::io::Read;
 
-use alxs_rl_mod_lib::upk::{crypto, keys::KeyRing, summary::PackageSummary};
+use rshift_lib::upk::{crypto, keys::KeyRing, summary::PackageSummary};
 
 fn main() {
     let mut args = std::env::args().skip(1);
@@ -31,7 +31,7 @@ fn main() {
                 h.chunks.len()
             ))
         );
-        match alxs_rl_mod_lib::upk::Package::open(full.clone(), &ring) {
+        match rshift_lib::upk::Package::open(full.clone(), &ring) {
             Ok(pkg) => match pkg.body() {
                 Ok(body) => println!(
                     "  body: {} bytes, {} segments, {} textures",
@@ -64,7 +64,7 @@ fn main() {
         }
         println!(
             "  catalog path: can_decrypt={} len={}",
-            alxs_rl_mod_lib::upk::can_decrypt(&head, &ring),
+            rshift_lib::upk::can_decrypt(&head, &ring),
             head.len()
         );
     }

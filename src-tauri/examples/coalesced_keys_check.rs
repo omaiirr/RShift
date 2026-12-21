@@ -1,7 +1,7 @@
 //! Dev probe: does the community key list alone open the game's
 //! localisation archive (the catalog source)? Usage: <cooked dir>
-use alxs_rl_mod_lib::catalog::game_db;
-use alxs_rl_mod_lib::upk::{keys, KeyRing};
+use rshift_lib::catalog::game_db;
+use rshift_lib::upk::{keys, KeyRing};
 
 fn main() {
     let cooked = std::env::args().nth(1).expect("cooked dir");

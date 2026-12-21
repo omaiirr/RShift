@@ -1,7 +1,7 @@
 //! Dev probe: reads the paint database and plans a paint on items.
 //! `cargo run --release --example paint_apply_probe -- <CookedPCConsole> <paint id> <item.upk>...`
-use alxs_rl_mod_lib::swap::paint;
-use alxs_rl_mod_lib::upk::{KeyRing, Package};
+use rshift_lib::swap::paint;
+use rshift_lib::upk::{KeyRing, Package};
 
 fn main() {
     let mut args = std::env::args().skip(1);

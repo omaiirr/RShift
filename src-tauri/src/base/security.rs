@@ -74,7 +74,7 @@ fn hosts_for(purpose: Purpose) -> &'static [&'static str] {
 }
 
 /// Identifies the app to the few services it talks to.
-pub const USER_AGENT: &str = concat!("ALXS-RL-Mod/", env!("CARGO_PKG_VERSION"));
+pub const USER_AGENT: &str = concat!("RShift/", env!("CARGO_PKG_VERSION"));
 
 /// Validates `raw` for `purpose`: HTTPS only, no credentials, host (or a
 /// sub-domain of it) in the allowlist, no IP literals.

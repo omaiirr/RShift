@@ -1,6 +1,6 @@
 //! Dev probe: Texture2D exports stored in a texture cache whose mip chain does
 //! not parse (they would block a cache hijack).
-use alxs_rl_mod_lib::upk::{keys::KeyRing, texture, Package};
+use rshift_lib::upk::{keys::KeyRing, texture, Package};
 
 fn main() {
     let mut args = std::env::args().skip(1);

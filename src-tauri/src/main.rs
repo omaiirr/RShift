@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    alxs_rl_mod_lib::run()
+    rshift_lib::run()
 }

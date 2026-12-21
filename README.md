@@ -1,5 +1,13 @@
 <div align="center">
 
+# RShift (Linux fork of ALXS-RL-Mod)
+
+> **Fork notice:** RShift is a Linux fork of
+> [ALXS-RL-Mod](https://github.com/ALXS-GitHub/ALXS-RL-Mod) (GPL-3.0-or-later,
+> see [`NOTICE.md`](NOTICE.md) and [`LICENSE`](LICENSE)), currently at
+> Phase 1 of the Linux port (build skeleton: renamed, XDG paths, Windows
+> packaging/updater removed). The upstream README follows below.
+
 <img src="docs/media/logo-256.png" alt="ALXS-RL-Mod logo" width="128" height="128" />
 
 # ALXS-RL-Mod

@@ -1,8 +1,8 @@
 //! Dev probe: colour-related properties of a package (particle colour
 //! modules, material instances).
-use alxs_rl_mod_lib::upk::names::NameTable;
-use alxs_rl_mod_lib::upk::props;
-use alxs_rl_mod_lib::upk::reader::{read_i32, read_u32};
+use rshift_lib::upk::names::NameTable;
+use rshift_lib::upk::props;
+use rshift_lib::upk::reader::{read_i32, read_u32};
 
 fn f32_at(buf: &[u8], pos: usize) -> f32 {
     f32::from_bits(read_u32(buf, pos).unwrap_or(0))
@@ -70,8 +70,8 @@ fn main() {
         "/resources/keys/keys.txt"
     ))
     .unwrap_or_default();
-    let ring = alxs_rl_mod_lib::upk::KeyRing::from_text(&keys, None);
-    let pkg = alxs_rl_mod_lib::upk::Package::open(std::fs::read(&path).unwrap(), &ring).unwrap();
+    let ring = rshift_lib::upk::KeyRing::from_text(&keys, None);
+    let pkg = rshift_lib::upk::Package::open(std::fs::read(&path).unwrap(), &ring).unwrap();
     let body = pkg.body().unwrap();
     for e in &pkg.exports {
         let class = pkg.class_of(e);

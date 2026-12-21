@@ -1,5 +1,11 @@
 # ALXS-RL-Mod — Architecture
 
+> **RShift Linux fork:** the contract below is upstream's. Fork differences
+> so far: app renamed to RShift (`app.rshift.swaps`), XDG data/config dirs
+> (`~/.local/share/rshift/`, `~/.config/rshift/config.json` — see
+> `base::paths`), NSIS/updater-endpoint removed on Linux, Bun → npm.
+> `ALXS1:` share-code prefix kept for compatibility (Phase 5).
+
 Desktop app (Tauri 2 + React 19) to customise Rocket League **without injection and
 without touching the network traffic of the game**. Everything is file-based
 (cooked `.upk` packages, the native `CookedPCConsole/mods/` override folder) plus
@@ -72,7 +78,7 @@ src-tauri/
 
 ## Runtime data
 
-`%LOCALAPPDATA%\ALXS-RL-Mod\` (`base::paths::data_dir()`):
+`%LOCALAPPDATA%\ALXS-RL-Mod\` upstream (`base::paths::data_dir()`); in the RShift fork: `~/.local/share/rshift/` on Linux, with `config.json` under `~/.config/rshift/`:
 
 | Path | Owner | Content |
 |---|---|---|

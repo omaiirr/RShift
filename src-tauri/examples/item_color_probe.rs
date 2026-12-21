@@ -1,6 +1,6 @@
 //! Dev probe: what carries the colour of an item (textures, material
 //! parameters, parents) — to judge what a recolour can reach.
-use alxs_rl_mod_lib::upk::{keys::KeyRing, material, props, Package};
+use rshift_lib::upk::{keys::KeyRing, material, props, Package};
 
 fn main() {
     let path = std::env::args().nth(1).expect("package");
@@ -38,14 +38,14 @@ fn main() {
         let parent = props::find(&tags, "Parent")
             .and_then(|p| p.as_i32(&body.data))
             .map(|i| {
-                alxs_rl_mod_lib::upk::tables::object_name(i, &pkg.imports, &pkg.exports).to_string()
+                rshift_lib::upk::tables::object_name(i, &pkg.imports, &pkg.exports).to_string()
             });
         println!("  MIC {} parent={:?}", e.object_name, parent);
         for list in ["VectorParameterValues", "ScalarParameterValues"] {
             let Some(arr) = props::find(&tags, list) else {
                 continue;
             };
-            let n = alxs_rl_mod_lib::upk::reader::read_i32(&body.data, arr.value_pos).unwrap_or(0);
+            let n = rshift_lib::upk::reader::read_i32(&body.data, arr.value_pos).unwrap_or(0);
             let mut at = arr.value_pos + 4;
             for _ in 0..n {
                 let Ok((param, next)) = props::walk(&body.data, at, &pkg.names) else {

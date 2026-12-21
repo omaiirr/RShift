@@ -3,7 +3,7 @@
 
 use std::io::Read;
 
-use alxs_rl_mod_lib::upk::{keys::KeyRing, summary::PackageSummary, Package};
+use rshift_lib::upk::{keys::KeyRing, summary::PackageSummary, Package};
 
 fn main() {
     let mut args = std::env::args().skip(1);

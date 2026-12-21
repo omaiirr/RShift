@@ -2,8 +2,8 @@
 //! texture pointing at our cache stays inside it.
 use std::path::Path;
 
-use alxs_rl_mod_lib::decals::pipeline::{self, Select, SwapJob, SwapSpec};
-use alxs_rl_mod_lib::upk::{keys::KeyRing, Package};
+use rshift_lib::decals::pipeline::{self, Select, SwapJob, SwapSpec};
+use rshift_lib::upk::{keys::KeyRing, Package};
 
 fn main() {
     let cooked_arg = std::env::args().nth(1).expect("CookedPCConsole dir");
@@ -17,7 +17,7 @@ fn main() {
     let donor = std::fs::read(cooked.join("GameInfo_Soccar_SF.upk")).unwrap();
     let image = image::RgbaImage::from_pixel(512, 512, image::Rgba([220, 30, 30, 255]));
     let read = |name: &str, offset: u64, len: usize| {
-        alxs_rl_mod_lib::game::tfc::read_range(cooked, name, offset, len)
+        rshift_lib::game::tfc::read_range(cooked, name, offset, len)
     };
     let swap = pipeline::build_swap(
         donor,

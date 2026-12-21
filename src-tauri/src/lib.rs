@@ -1,4 +1,4 @@
-//! ALXS-RL-Mod backend. See `docs/ARCHITECTURE.md` for the module map and
+//! RShift backend (Linux fork of ALXS-RL-Mod, GPL-3.0-or-later). See `docs/ARCHITECTURE.md` for the module map and
 //! the IPC contract.
 
 pub mod base;
@@ -59,7 +59,9 @@ pub fn run() {
     }
     // Release builds only: dev builds have no signed update to install, and
     // the personal edition must never be replaced by a public release.
-    #[cfg(all(not(debug_assertions), not(feature = "personal")))]
+    // Linux fork: not registered — there is no signed RShift update endpoint
+    // yet, and the upstream endpoint must never replace this build.
+    #[cfg(all(not(debug_assertions), not(feature = "personal"), windows))]
     {
         builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
     }
@@ -121,7 +123,7 @@ pub fn run() {
             if let Err(err) = models::init(handle) {
                 tracing::error!(module = "models", %err, "module init failed");
             }
-            tracing::info!(version = env!("CARGO_PKG_VERSION"), "ALXS-RL-Mod started");
+            tracing::info!(version = env!("CARGO_PKG_VERSION"), "RShift started");
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -255,5 +257,5 @@ pub fn run() {
             }
         })
         .run(tauri::generate_context!())
-        .expect("error while running ALXS-RL-Mod");
+        .expect("error while running RShift");
 }

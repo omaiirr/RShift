@@ -2,7 +2,7 @@
 //! result, to check import rules and Kismet patches outside the app.
 //! `cargo run --release --example map_repair_check -- <map.upk> <version> <out.upk>`
 
-use alxs_rl_mod_lib::maps::repair;
+use rshift_lib::maps::repair;
 
 fn main() {
     let mut args = std::env::args().skip(1);

@@ -6,7 +6,7 @@ use tracing_subscriber::{fmt, layer::SubscriberExt, util::SubscriberInitExt, Env
 
 use crate::base::paths;
 
-const DEFAULT_FILTER: &str = "info,alxs_rl_mod_lib=debug";
+const DEFAULT_FILTER: &str = "info,rshift_lib=debug";
 
 /// Keep the returned guard alive for the whole process, otherwise buffered
 /// log lines are dropped on exit.
@@ -15,7 +15,7 @@ pub fn init() -> Option<WorkerGuard> {
         EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new(DEFAULT_FILTER));
     let (file_layer, guard) = match paths::logs_dir() {
         Ok(dir) => {
-            let appender = tracing_appender::rolling::daily(dir, "alxs-rl-mod.log");
+            let appender = tracing_appender::rolling::daily(dir, "rshift.log");
             let (writer, guard) = tracing_appender::non_blocking(appender);
             (
                 Some(fmt::layer().with_ansi(false).with_writer(writer)),

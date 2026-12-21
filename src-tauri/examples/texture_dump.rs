@@ -1,5 +1,5 @@
 //! Dev probe: writes the 512 px (or nearest) mip of every texture of a package as PNG.
-use alxs_rl_mod_lib::upk::{keys::KeyRing, texture, thumbs, Package};
+use rshift_lib::upk::{keys::KeyRing, texture, thumbs, Package};
 
 fn main() {
     let mut args = std::env::args().skip(1);

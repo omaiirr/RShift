@@ -7,11 +7,12 @@ use tauri::Manager;
 
 use crate::base::error::{AppError, AppResult};
 
-/// Folder name under `%LOCALAPPDATA%`. Kept identical to the previous app so
-/// existing user data (maps, palettes) is picked up.
-pub const APP_DIR_NAME: &str = "ALXS-RL-Mod";
+/// App folder name under the OS data/config dirs (`~/.local/share/rshift`,
+/// `~/.config/rshift` on Linux; `%LOCALAPPDATA%\rshift` on Windows).
+pub const APP_DIR_NAME: &str = "rshift";
 
-/// `%LOCALAPPDATA%\ALXS-RL-Mod\` (created on demand).
+/// User data dir (created on demand): manifest, backups, catalog, presets,
+/// keys.txt. `~/.local/share/rshift` on Linux (XDG_DATA_HOME honoured).
 pub fn data_dir() -> AppResult<PathBuf> {
     let base = directories::BaseDirs::new()
         .ok_or_else(|| AppError::Internal("cannot resolve the user data directory".into()))?;
@@ -27,8 +28,16 @@ pub fn logs_dir() -> AppResult<PathBuf> {
     data_subdir("logs")
 }
 
+/// User config dir (created on demand): `~/.config/rshift` on Linux
+/// (XDG_CONFIG_HOME honoured). Kept apart from `data_dir` per the XDG split.
+pub fn config_dir() -> AppResult<PathBuf> {
+    let base = directories::BaseDirs::new()
+        .ok_or_else(|| AppError::Internal("cannot resolve the user config directory".into()))?;
+    ensure(base.config_dir().join(APP_DIR_NAME))
+}
+
 pub fn config_file() -> AppResult<PathBuf> {
-    Ok(data_dir()?.join("config.json"))
+    Ok(config_dir()?.join("config.json"))
 }
 
 /// Bundled resources (`src-tauri/resources/**` mapped in `tauri.conf.json`).

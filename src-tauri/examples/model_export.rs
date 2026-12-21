@@ -4,8 +4,8 @@
 //! `cargo run --release --example model_export -- <CookedPCConsole dir> <out dir> [target…]`
 //! (all targets by default). Keys: `resources/keys/keys.txt`, else
 //! `%LOCALAPPDATA%\ALXS-RL-Mod\keys.txt`.
-use alxs_rl_mod_lib::models::{self, targets};
-use alxs_rl_mod_lib::upk::keys::KeyRing;
+use rshift_lib::models::{self, targets};
+use rshift_lib::upk::keys::KeyRing;
 
 fn main() {
     let mut args = std::env::args().skip(1);

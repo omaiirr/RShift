@@ -44,7 +44,7 @@ pub async fn diagnostics_export(app: AppHandle) -> AppResult<String> {
 fn build_diagnostics(app: &AppHandle) -> AppResult<String> {
     let out_dir = paths::data_subdir("diagnostics")?;
     let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S");
-    let zip_path = out_dir.join(format!("alxs-rl-mod-diagnostics-{stamp}.zip"));
+    let zip_path = out_dir.join(format!("rshift-diagnostics-{stamp}.zip"));
     let file = std::fs::File::create(&zip_path)?;
     let mut zip = zip::ZipWriter::new(file);
     let opts = zip::write::SimpleFileOptions::default()
