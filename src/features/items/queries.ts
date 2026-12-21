@@ -104,6 +104,16 @@ export function useApplySwap() {
   });
 }
 
+/** Export-only: build the swap and write it outside the install. */
+export function useExportSwap() {
+  const { t } = useTranslation("items");
+  return useMutation({
+    mutationFn: (args: { req: SwapRequest; dest: string }) => itemsApi.exportSwap(args.req, args.dest),
+    onSuccess: (_path, args) => notify.success(t("toast.exported"), args.dest),
+    onError: notify.error,
+  });
+}
+
 export function useRestoreSwap() {
   const { t } = useTranslation("items");
   const invalidate = useInvalidateSwaps();

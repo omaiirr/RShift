@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Info, Pencil, Wand2 } from "lucide-react";
+import { ArrowRight, Check, Download, Info, Pencil, Wand2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,9 @@ interface SwapComposerProps {
   paints: readonly PaintOption[];
   onApply: () => void;
   applying: boolean;
+  /** Export-only: build the swap and save it outside the install. */
+  onExport: () => void;
+  exporting: boolean;
   mode: ComposerMode;
 }
 
@@ -86,6 +89,8 @@ export function SwapComposer({
   paints,
   onApply,
   applying,
+  onExport,
+  exporting,
   mode,
 }: SwapComposerProps) {
   const { t } = useTranslation("items");
@@ -118,10 +123,16 @@ export function SwapComposer({
           {mode === "new" ? <Info className="size-3.5 shrink-0" /> : <Pencil className="size-3.5 shrink-0" />}
           {mode === "new" ? t("paint.keptNote") : t("composer.editingNote")}
         </p>
-        <Button variant="primary" disabled={!ready} loading={applying} onClick={onApply}>
-          {mode === "unchanged" ? <Check /> : <Wand2 />}
-          {t(`composer.${mode === "new" ? "apply" : mode}`)}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="secondary" disabled={!ready} loading={exporting} onClick={onExport}>
+            <Download />
+            {t("composer.export")}
+          </Button>
+          <Button variant="primary" disabled={!ready} loading={applying} onClick={onApply}>
+            {mode === "unchanged" ? <Check /> : <Wand2 />}
+            {t(`composer.${mode === "new" ? "apply" : mode}`)}
+          </Button>
+        </div>
       </div>
     </div>
   );

@@ -44,7 +44,9 @@
     "apply": "Apply swap",
     "update": "Update swap",
     "unchanged": "Already applied",
-    "editingNote": "Editing your active swap: pick another item to replace it."
+    "editingNote": "Editing your active swap: pick another item to replace it.",
+    "export": "Export .upk…",
+    "exportTitle": "Save the swapped package (outside your game install)"
   },
   "paint": {
     "title": "Paint",
@@ -107,7 +109,8 @@
   },
   "toast": {
     "applied": "Swap applied — restart the game to see it",
-    "restored": "Original item restored"
+    "restored": "Original item restored",
+    "exported": "Swap exported — install untouched. Copy it into CookedPCConsole/mods to use it."
   },
   "catalogFromGame": "Product list read from your game — new seasons appear automatically.",
   "locked": {

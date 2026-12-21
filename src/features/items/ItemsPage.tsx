@@ -1,3 +1,4 @@
+import { save as saveDialog } from "@tauri-apps/plugin-dialog";
 import { Download, FileKey2, Lock, PackageSearch, RefreshCw, Sparkles, X } from "lucide-react";
 import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -23,6 +24,7 @@ import { itemLabel, searchKey } from "./constants";
 import {
   useApplySwap,
   useCatalog,
+  useExportSwap,
   useItemPaints,
   usePaintLabel,
   usePaints,
@@ -38,6 +40,7 @@ export function ItemsPage() {
   const swaps = useSwaps();
   const refresh = useRefreshCatalog();
   const apply = useApplySwap();
+  const exportSwap = useExportSwap();
   const keysActions = useKeysActions();
   const keys = useKeysStatus();
   const dismissKeysUpdate = useDismissKeysUpdate();
@@ -214,17 +217,32 @@ export function ItemsPage() {
     [items, slot],
   );
 
-  const onApply = () => {
-    if (!owned || !wanted) return;
-    // The pick stays: the composer then shows it as the active swap.
-    apply.mutate({
+  const buildReq = () => {
+    if (!owned || !wanted) return null;
+    return {
       slot,
       ownedId: owned.id,
       wantedId: wanted.id,
       paint: paint > 0 ? paint : null,
       color,
       colorMode: color ? blend : undefined,
-    });
+    };
+  };
+
+  const onApply = () => {
+    const req = buildReq();
+    if (!req) return;
+    // The pick stays: the composer then shows it as the active swap.
+    apply.mutate(req);
+  };
+
+  // Export-only: same build, written outside the install (untouched).
+  const onExport = async () => {
+    const req = buildReq();
+    if (!req || !owned) return;
+    const dest = await saveDialog({ defaultPath: owned.package, title: t("composer.exportTitle") });
+    if (typeof dest !== "string") return;
+    exportSwap.mutate({ req, dest });
   };
 
   const bodyOptions = [
@@ -360,6 +378,8 @@ export function ItemsPage() {
               paints={paintOptions}
               onApply={onApply}
               applying={apply.isPending}
+              onExport={() => void onExport()}
+              exporting={exportSwap.isPending}
               mode={mode}
             />
 
