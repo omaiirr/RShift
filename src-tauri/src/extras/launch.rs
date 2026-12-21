@@ -66,7 +66,9 @@ pub fn start_no_eac(app: &AppHandle, rl: &RlInstall) -> AppResult<NoEacStart> {
         InstallSource::Epic => Ok(NoEacStart::InEpic {
             launcher_opened: open_epic_launcher(app),
         }),
-        InstallSource::Steam | InstallSource::Manual => spawn_no_eac(rl).map(NoEacStart::Spawned),
+        InstallSource::Steam | InstallSource::Manual | InstallSource::Heroic | InstallSource::Lutris => {
+            spawn_no_eac(rl).map(NoEacStart::Spawned)
+        }
     }
 }
 
@@ -89,6 +91,7 @@ fn epic_launcher_exe() -> Option<std::path::PathBuf> {
 }
 
 /// `"C:\…\EpicGamesLauncher.exe" %1` → the executable path.
+#[allow(dead_code)] // registry caller is Windows-only
 fn epic_exe_from_command(command: &str) -> Option<std::path::PathBuf> {
     let c = command.trim();
     let exe = match c.strip_prefix('"') {
@@ -143,7 +146,7 @@ pub fn method_for(source: InstallSource, with_eac: bool) -> LaunchMethod {
         (false, _) => LaunchMethod::Direct,
         (true, InstallSource::Epic) => LaunchMethod::EpicLauncher,
         (true, InstallSource::Steam) => LaunchMethod::SteamLauncher,
-        (true, InstallSource::Manual) => LaunchMethod::Direct,
+        (true, InstallSource::Manual | InstallSource::Heroic | InstallSource::Lutris) => LaunchMethod::Direct,
     }
 }
 
@@ -207,6 +210,14 @@ mod tests {
         );
         assert_eq!(
             method_for(InstallSource::Steam, false),
+            LaunchMethod::Direct
+        );
+        assert_eq!(
+            method_for(InstallSource::Heroic, true),
+            LaunchMethod::Direct
+        );
+        assert_eq!(
+            method_for(InstallSource::Lutris, false),
             LaunchMethod::Direct
         );
     }

@@ -102,7 +102,19 @@ fn probe(sys: &mut System) -> RunningState {
     let names: Vec<(u32, String)> = sys
         .processes()
         .iter()
-        .map(|(pid, p)| (pid.as_u32(), p.name().to_string_lossy().into_owned()))
+        .map(|(pid, p)| {
+            // `name()` is the /proc comm (15-char truncation on Linux:
+            // "RocketLeague.exe" becomes "RocketLeague.ex"), so prefer the
+            // exe symlink's file name, which keeps the full ".exe" suffix
+            // Wine/Proton processes carry.
+            let name = p
+                .exe()
+                .and_then(|e| e.file_name())
+                .map(|f| f.to_string_lossy().into_owned())
+                .filter(|n| !n.is_empty())
+                .unwrap_or_else(|| p.name().to_string_lossy().into_owned());
+            (pid.as_u32(), name)
+        })
         .collect();
     let mut state = classify(names.iter().map(|(pid, n)| (*pid, n.as_str())));
     if let Some(pid) = state.pid {
