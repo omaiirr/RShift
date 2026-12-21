@@ -1,0 +1,6 @@
+# Linux: ISPC objects pulled in via intel_tex_2 (image_dds) reference
+# __gxx_personality_v0; rust-lld does not pull libstdc++ in automatically,
+# so link it explicitly. Without this, `cargo test`/`cargo run` fail at
+# link time with "undefined symbol: __gxx_personality_v0".
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "link-arg=-lstdc++"]
