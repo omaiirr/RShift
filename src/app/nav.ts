@@ -1,8 +1,6 @@
 import {
   Activity,
   Brush,
-  Clapperboard,
-  Gamepad2,
   House,
   Layers,
   type LucideIcon,
@@ -13,7 +11,6 @@ import {
   Settings,
   Sparkles,
   Store,
-  Users,
   Volleyball,
 } from "lucide-react";
 
@@ -33,7 +30,12 @@ export interface NavItem {
   modifiesGame?: boolean;
 }
 
-/** Single source of truth for the sidebar, the router and the command palette. */
+/** Single source of truth for the sidebar, the router and the command palette.
+ *
+ * Linux fork: `/play` (in-app launching — explicitly out of MVP scope,
+ * §2.1 of the handoff plan), `/multi` (BakkesMod multiplayer) and
+ * `/replays` are hidden here (routes still exist in `router.tsx`);
+ * personal MMR is already feature-gated out. Revisit in Phase 6. */
 export const NAV: readonly NavItem[] = [
   {
     to: "/",
@@ -57,32 +59,6 @@ export const NAV: readonly NavItem[] = [
       "decal",
       "ball",
     ],
-  },
-  {
-    to: "/play",
-    labelKey: "nav.play",
-    icon: Gamepad2,
-    section: "game",
-    keywords: ["launch", "lancer", "jouer", "eac", "offline"],
-  },
-  {
-    to: "/multi",
-    labelKey: "nav.multi",
-    icon: Users,
-    section: "game",
-    keywords: [
-      "multiplayer",
-      "multijoueur",
-      "friends",
-      "amis",
-      "lan",
-      "tailscale",
-      "rocket plugin",
-      "host",
-      "join",
-    ],
-    modifiesGame: true,
-    stage: "experimental",
   },
   {
     to: "/presets",
@@ -154,23 +130,6 @@ export const NAV: readonly NavItem[] = [
       "stats",
       "session",
       ...(__ALXS_PERSONAL__ ? ["mmr", "rank", "rang"] : []),
-    ],
-  },
-  {
-    to: "/replays",
-    labelKey: "nav.replays",
-    icon: Clapperboard,
-    section: "stats",
-    keywords: [
-      "replays",
-      "replay",
-      "rediffusion",
-      "rename",
-      "renommer",
-      "possession",
-      "boost",
-      "heatmap",
-      "ballchasing",
     ],
   },
   {

@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { launchIssueSchema } from "@/features/multi/api";
+import { launchIssueSchema } from "@/lib/launch-issue";
+import { remoteSourceSchema, type RemoteSource } from "./source";
+
+export { remoteSourceSchema, type RemoteSource } from "./source";
 import { call, callVoid } from "@/lib/ipc";
 
 // Mirrors src-tauri/src/maps/model.rs
@@ -32,9 +35,6 @@ export function targetLabel(target: string): string {
     .replace(/_P\.upk$/i, "")
     .replace(/_/g, " ");
 }
-
-export const remoteSourceSchema = z.enum(["bakkesPlugins", "lethamyr"]);
-export type RemoteSource = z.infer<typeof remoteSourceSchema>;
 
 /** Browse order (bakkesplugins only). */
 export const MAP_SORTS = ["downloads", "newest", "rating", "views"] as const;

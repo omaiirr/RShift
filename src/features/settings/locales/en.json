@@ -6,11 +6,13 @@
     "title": "Rocket League",
     "source": {
       "epic": "Epic Games",
+      "heroic": "Heroic",
       "steam": "Steam",
+      "lutris": "Lutris",
       "manual": "Custom folder"
     },
     "folder": "Game folder",
-    "folderHint": "Detected automatically for Epic and Steam. Pick it manually if needed.",
+    "folderHint": "Detected automatically for Epic, Heroic and Steam. Pick it manually if needed.",
     "autoDetect": "Auto-detect",
     "pickTitle": "Select the Rocket League folder",
     "pickSuccess": "Game folder updated"

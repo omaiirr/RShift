@@ -1,9 +1,8 @@
 import i18n, { type Resource } from "i18next";
 import { initReactI18next } from "react-i18next";
 import commonEn from "./locales/en/common.json";
-import commonFr from "./locales/fr/common.json";
 
-export const SUPPORTED_LOCALES = ["en", "fr"] as const;
+export const SUPPORTED_LOCALES = ["en"] as const; // English-only build (fork decision)
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 /**
@@ -19,7 +18,7 @@ const featureFiles = import.meta.glob<{ default: Record<string, unknown> }>(
 );
 
 function buildResources(): Resource {
-  const resources: Resource = { en: { common: commonEn }, fr: { common: commonFr } };
+  const resources: Resource = { en: { common: commonEn } };
   for (const [path, mod] of Object.entries(featureFiles)) {
     const match = /\/features\/([^/]+)\/locales\/([a-z]{2})\.json$/.exec(path);
     if (!match) continue;
@@ -42,9 +41,10 @@ void i18n.use(initReactI18next).init({
   returnNull: false,
 });
 
-export function setLocale(lng: Locale) {
-  void i18n.changeLanguage(lng);
-  document.documentElement.lang = lng;
+export function setLocale(_lng: string) {
+  // English-only build: any stored/configured locale resolves to English.
+  void i18n.changeLanguage("en");
+  document.documentElement.lang = "en";
 }
 
 export default i18n;

@@ -12,8 +12,8 @@ export function teamColor(team: number): string {
 
 /** Localised formatters for the replays feature. */
 export function useFormat() {
-  const { t, i18n } = useTranslation("replays");
-  const locale = i18n.language === "fr" ? "fr-FR" : "en-US";
+  const { t } = useTranslation("replays");
+  const locale = "en-US";
   const num = (n: number, digits = 0) =>
     new Intl.NumberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
   const pct = (n: number) =>

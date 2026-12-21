@@ -10,7 +10,6 @@ import {
   Tornado,
   TreePine,
 } from "lucide-react";
-import i18n from "@/lib/i18n";
 import type { CatalogItem, Slot } from "./api";
 
 export const SLOT_ICONS: Record<Slot, LucideIcon> = {
@@ -28,7 +27,7 @@ export const SLOT_ICONS: Record<Slot, LucideIcon> = {
 /** In-game paint ids (0 = none) with display colours. */
 
 export function itemLabel(item: Pick<CatalogItem, "labelFr" | "labelEn">): string {
-  return i18n.language === "fr" ? item.labelFr : item.labelEn;
+  return item.labelEn;
 }
 
 /** Accent-insensitive, case-insensitive search key. */

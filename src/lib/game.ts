@@ -9,7 +9,7 @@ import { call } from "./ipc";
 
 // ── Schemas (mirror src-tauri/src/base/config.rs and src-tauri/src/game) ──
 
-export const localeSchema = z.enum(["en", "fr"]);
+export const localeSchema = z.enum(["en"]);
 export const fxQualitySchema = z.enum(["off", "low", "high"]);
 
 export const appConfigSchema = z.object({
@@ -52,7 +52,7 @@ export const rlInstallSchema = z.object({
   configDir: z.string(),
   exeNoEac: z.string(),
   exeEac: z.string(),
-  source: z.enum(["manual", "epic", "steam"]),
+  source: z.enum(["manual", "epic", "heroic", "steam", "lutris"]),
 });
 export type RlInstall = z.infer<typeof rlInstallSchema>;
 

@@ -10,7 +10,6 @@ import {
   FolderOpen,
   FolderSearch,
   KeyRound,
-  Languages,
   RefreshCcw,
   RefreshCw,
   ScrollText,
@@ -202,18 +201,6 @@ export function SettingsPage() {
         </Card>
 
         <Card icon={Sparkles} title={t("appearance.title")}>
-          <Field label={t("appearance.language")} description={t("appearance.languageHint")}>
-            <Segmented
-              aria-label={t("appearance.language")}
-              size="sm"
-              value={cfg?.locale ?? "en"}
-              onValueChange={(locale) => patch({ locale })}
-              options={[
-                { value: "en", label: "English", icon: <Languages /> },
-                { value: "fr", label: "Français" },
-              ]}
-            />
-          </Field>
           <Field label={t("appearance.fx")} description={t("appearance.fxHint")}>
             <Segmented
               aria-label={t("appearance.fx")}

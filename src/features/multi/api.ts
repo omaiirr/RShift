@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { remoteSourceSchema } from "@/features/maps/api";
+import { remoteSourceSchema } from "@/features/maps/source";
+import { launchIssueSchema } from "@/lib/launch-issue";
+
+export { launchIssueSchema, type LaunchIssue } from "@/lib/launch-issue";
 import { call, callVoid } from "@/lib/ipc";
 
 // Mirrors src-tauri/src/multi/{tailscale,bakkes_cfg,invite,session,commands}.rs
@@ -101,14 +104,6 @@ export const PHASES = [
 ] as const;
 export const phaseSchema = z.enum(PHASES);
 export type Phase = z.infer<typeof phaseSchema>;
-
-export const launchIssueSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("bakkesBlocked"), smartAppControl: z.boolean() }),
-  z.object({ kind: z.literal("bakkesMissing") }),
-  z.object({ kind: z.literal("bakkesFailed"), detail: z.string() }),
-  z.object({ kind: z.literal("epicNotOpened") }),
-]);
-export type LaunchIssue = z.infer<typeof launchIssueSchema>;
 
 export const multiSessionSchema = z.object({
   id: z.string(),
