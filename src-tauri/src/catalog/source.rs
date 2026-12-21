@@ -1,5 +1,5 @@
 //! The product list, built from the game's own localisation (`game_db`):
-//! every product with its English and French label, so the catalog follows
+//! every product with its English label, so the catalog follows
 //! each season without an app update. Nothing is bundled with the app.
 //!
 //! Products are identified by a stable id derived from their asset name

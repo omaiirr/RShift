@@ -6,7 +6,7 @@
 //! package key ring opens it). Inside, `TAGame\Localization\<LANG>\Products.<ext>`
 //! has one section per product — named after the product's asset — with its
 //! display `Label`. That gives the full, current product list with real
-//! English and French names. The slot is inferred from the asset prefix
+//! English names (INT). The slot is inferred from the asset prefix
 //! (`wheel_`, `skin_`, `hat_`…); bundles (`pack_*`) from their name.
 
 use std::path::Path;
@@ -154,17 +154,15 @@ fn read_language(cooked: &Path, lang: &str, ring: &KeyRing) -> Option<Vec<(Strin
 /// Current product list of the installed game (`None` if the localisation
 /// archive cannot be opened with the available keys).
 pub fn read(cooked: &Path, ring: &KeyRing) -> Option<Vec<GameProduct>> {
+    // English-only build: labels come from the INT localisation. `label_fr`
+    // mirrors the English label so legacy consumers (sorting, decal→body
+    // linking) keep working unchanged.
     let english = read_language(cooked, "INT", ring)?;
-    let french: std::collections::HashMap<String, String> = read_language(cooked, "FRA", ring)
-        .unwrap_or_default()
-        .into_iter()
-        .map(|(asset, label)| (asset.to_ascii_lowercase(), label))
-        .collect();
     Some(
         english
             .into_iter()
             .map(|(asset, label_en)| GameProduct {
-                label_fr: french.get(&asset.to_ascii_lowercase()).cloned(),
+                label_fr: Some(label_en.clone()),
                 asset,
                 label_en,
             })

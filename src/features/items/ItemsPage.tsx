@@ -122,7 +122,7 @@ export function ItemsPage() {
       if (!q) return true;
       // Labels in both languages + internal id + file name (items without a
       // translated name are still findable, e.g. "dev" → boost_alphadevreward).
-      return searchKey(`${i.labelFr} ${i.labelEn} ${i.asset} ${i.package}`).includes(q);
+      return searchKey(`${i.labelEn} ${i.asset} ${i.package}`).includes(q);
     });
   }, [items, slot, deferredSearch, effectiveBody]);
 

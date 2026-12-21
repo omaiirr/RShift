@@ -1,7 +1,7 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useNavigate } from "@tanstack/react-router";
 import { Command } from "cmdk";
-import { Languages, Search, Sparkles, WandSparkles } from "lucide-react";
+import { Search, Sparkles, WandSparkles } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { NAV } from "@/app/nav";
@@ -83,16 +83,6 @@ export function CommandPalette() {
                 heading={t("palette.actions")}
                 className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.2em] [&_[cmdk-group-heading]]:text-fg-subtle"
               >
-                <Command.Item
-                  value="language langue english français"
-                  onSelect={() =>
-                    run(() => updateConfig.mutate({ locale: config?.locale === "fr" ? "en" : "fr" }))
-                  }
-                  className={itemClass}
-                >
-                  <Languages />
-                  {config?.locale === "fr" ? "Switch to English" : "Passer en français"}
-                </Command.Item>
                 <Command.Item
                   value="effects effets shader aurora"
                   onSelect={() =>

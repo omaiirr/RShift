@@ -1,6 +1,4 @@
-import i18n from "./i18n";
-
-const locale = () => (i18n.language === "fr" ? "fr-FR" : "en-US");
+const locale = () => "en-US";
 
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";

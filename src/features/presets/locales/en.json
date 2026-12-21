@@ -33,7 +33,7 @@
   },
   "share": {
     "title": "Share “{{name}}”",
-    "description": "Anyone with ALXS-RL-Mod can import this code.",
+    "description": "Anyone with RShift can import this code.",
     "copy": "Copy code",
     "note": "The code contains item ids and your palette colours. Maps are local files: the receiver keeps their own."
   },
@@ -43,7 +43,7 @@
     "description": "Paste a code starting with ALXS1:",
     "paste": "Paste",
     "confirm": "Import preset",
-    "invalid": "This doesn't look like an ALXS-RL-Mod code."
+    "invalid": "This doesn't look like a RShift code."
   },
   "random": {
     "open": "Random",
