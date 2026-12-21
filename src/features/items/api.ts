@@ -95,6 +95,7 @@ export const itemsApi = {
   refreshCatalog: () => call("catalog_refresh", {}, catalogSnapshotSchema),
   swaps: () => call("swap_list", {}, z.array(activeSwapSchema)),
   apply: (req: SwapRequest) => call("swap_apply", { req }, activeSwapSchema),
+  exportSwap: (req: SwapRequest, dest: string) => call("swap_export", { req, dest }, z.string()),
   restore: (id: string) => callVoid("swap_restore", { id }),
   restoreAll: () => call("swap_restore_all", {}, z.number()),
   history: () => call("swap_history", {}, z.array(swapEventSchema)),

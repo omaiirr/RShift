@@ -25,6 +25,17 @@ pub async fn swap_apply(app: AppHandle, req: SwapRequest) -> AppResult<ActiveSwa
     blocking(move || engine::apply(&app, &req)).await
 }
 
+/// Export-only: build the swap and write it to `dest` (outside the
+/// install, file named after the target package). The install is untouched.
+#[tauri::command]
+pub async fn swap_export(app: AppHandle, req: SwapRequest, dest: String) -> AppResult<String> {
+    blocking(move || {
+        let path = engine::export_swap(&app, &req, std::path::Path::new(&dest))?;
+        Ok(path.to_string_lossy().into_owned())
+    })
+    .await
+}
+
 #[tauri::command]
 pub async fn swap_restore(app: AppHandle, id: String) -> AppResult<()> {
     blocking(move || engine::restore(&app, &id)).await

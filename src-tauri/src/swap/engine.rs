@@ -1,6 +1,8 @@
 //! Swap execution: build the renamed package from **current stock** bytes and
 //! hand it to the write layer.
 
+use std::path::{Path, PathBuf};
+
 use tauri::AppHandle;
 
 use crate::base::error::{AppError, AppResult};
@@ -55,8 +57,22 @@ pub fn validate<'a>(
     Ok((owned, wanted))
 }
 
-/// Builds and writes one swap. `id` is reused when re-applying.
-pub fn apply_with_id(app: &AppHandle, req: &SwapRequest, id: &str) -> AppResult<ActiveSwap> {
+/// A built swap package, before anything is written anywhere.
+struct BuiltSwap {
+    out: Vec<u8>,
+    /// Colour-texture cache sidecar (`<name>.tfc`) for exact-colour mode.
+    cache: Option<(String, Vec<u8>)>,
+    owned: CatalogItem,
+    wanted: CatalogItem,
+    source_package: String,
+    paint: Option<u8>,
+    build: String,
+}
+
+/// Builds the swapped package from **current stock** bytes. Read-only:
+/// nothing is written to the install (both `apply_with_id` and
+/// `export_swap` share this).
+fn build_package(app: &AppHandle, req: &SwapRequest) -> AppResult<BuiltSwap> {
     let snap = catalog::snapshot(app)?;
     let (owned, wanted) = validate(&snap, req)?;
     let install = install::current_install(app)?;
@@ -124,24 +140,89 @@ pub fn apply_with_id(app: &AppHandle, req: &SwapRequest, id: &str) -> AppResult<
         out = recolor(out, &keys, target, req.color_mode, textures_changed)?;
     }
 
-    if let Some((name, bytes)) = &cache {
+    Ok(BuiltSwap {
+        out,
+        cache,
+        owned: owned.clone(),
+        wanted: wanted.clone(),
+        source_package,
+        paint,
+        build,
+    })
+}
+
+/// Builds and writes one swap through the write layer. `id` is reused when
+/// re-applying.
+pub fn apply_with_id(app: &AppHandle, req: &SwapRequest, id: &str) -> AppResult<ActiveSwap> {
+    let built = build_package(app, req)?;
+    let install = install::current_install(app)?;
+    if let Some((name, bytes)) = &built.cache {
         let path = install.cooked_dir.join(format!("{name}.tfc"));
         writer::install_file(app, Owner::Swap, id, &path, Placement::NewFile, bytes)?;
     }
-    let target = install.cooked_dir.join(&owned.package);
-    writer::install_file(app, Owner::Swap, id, &target, Placement::RootReplace, &out)?;
+    let target = install.cooked_dir.join(&built.owned.package);
+    writer::install_file(app, Owner::Swap, id, &target, Placement::RootReplace, &built.out)?;
 
     Ok(ActiveSwap {
         id: id.to_string(),
         request: req.clone(),
-        owned_label: owned.label_fr.clone(),
-        wanted_label: wanted.label_fr.clone(),
-        target_package: owned.package.clone(),
-        source_package,
-        painted: paint.is_some(),
+        owned_label: built.owned.label_fr.clone(),
+        wanted_label: built.wanted.label_fr.clone(),
+        target_package: built.owned.package.clone(),
+        source_package: built.source_package,
+        painted: built.paint.is_some(),
         applied_at: chrono::Utc::now(),
-        build,
+        build: built.build,
     })
+}
+
+/// Export-only mode: build the swap and write the package to a user-chosen
+/// path **outside** the game install. The install is never touched (no
+/// write layer, no manifest) — copy the file (and its `.tfc` sidecar, when
+/// present) into `CookedPCConsole/mods/` yourself to use it.
+pub fn export_swap(app: &AppHandle, req: &SwapRequest, dest: &Path) -> AppResult<PathBuf> {
+    let install = install::current_install(app)?;
+    if !dest.is_absolute() {
+        return Err(AppError::InvalidInput(
+            "export destination must be an absolute path".into(),
+        ));
+    }
+    if install.contains(dest) {
+        return Err(AppError::InvalidInput(
+            "destination is inside the game install — use Apply swap to install it instead".into(),
+        ));
+    }
+    // Fail fast on the file name: the game loads packages by name, so an
+    // export under any other name would silently do nothing in game.
+    let snap = catalog::snapshot(app)?;
+    let (owned, _) = validate(&snap, req)?;
+    let expected = owned.package.clone();
+    let file_name = dest
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default();
+    if !file_name.eq_ignore_ascii_case(&expected) {
+        return Err(AppError::InvalidInput(format!(
+            "export file must be named {expected} (the game loads packages by name), not {file_name}"
+        )));
+    }
+    match dest.parent() {
+        Some(parent) if parent.is_dir() => {}
+        _ => {
+            return Err(AppError::InvalidInput(format!(
+                "destination folder does not exist: {}",
+                dest.display()
+            )))
+        }
+    }
+    let built = build_package(app, req)?;
+    crate::base::fsx::write_atomic(dest, &built.out)?;
+    if let Some((name, bytes)) = &built.cache {
+        let sidecar = dest.with_file_name(format!("{name}.tfc"));
+        crate::base::fsx::write_atomic(&sidecar, bytes)?;
+    }
+    tracing::info!(path = %dest.display(), "swap exported (install untouched)");
+    Ok(dest.to_path_buf())
 }
 
 /// Bakes an official paint into the package's paint parameters.
