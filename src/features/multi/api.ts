@@ -2,7 +2,8 @@ import { z } from "zod";
 import { remoteSourceSchema } from "@/features/maps/source";
 import { launchIssueSchema } from "@/lib/launch-issue";
 
-export { launchIssueSchema, type LaunchIssue } from "@/lib/launch-issue";
+export { type LaunchIssue, launchIssueSchema } from "@/lib/launch-issue";
+
 import { call, callVoid } from "@/lib/ipc";
 
 // Mirrors src-tauri/src/multi/{tailscale,bakkes_cfg,invite,session,commands}.rs

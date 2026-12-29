@@ -1,6 +1,6 @@
 //! Dev probe: list imports / exports / properties / textures of packages,
 //! or index every object of the game (`index`, used to build map repair
-//! mappings, see docs_rl/map_repair.md). `GREP=a,b` filters lines.
+//! mappings, see docs/rl/map_repair.md). `GREP=a,b` filters lines.
 //! `cargo run --release --example asset_probe -- <keys.txt> imports|exports|props|tex <pkg>...`
 //! `cargo run --release --example asset_probe -- <keys.txt> index <CookedPCConsole> <out.tsv>`
 

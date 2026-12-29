@@ -2,7 +2,7 @@ import i18n, { type Resource } from "i18next";
 import { initReactI18next } from "react-i18next";
 import commonEn from "./locales/en/common.json";
 
-export const SUPPORTED_LOCALES = ["en"] as const; // English-only build (fork decision)
+export const SUPPORTED_LOCALES = ["en"] as const; // English-only build
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 /**

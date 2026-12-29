@@ -4,7 +4,7 @@
 //! The app never ships them: the user downloads the community list
 //! ([`COMMUNITY_URLS`], on explicit action) or imports a file; both are
 //! validated and merged into the drop-in file. The ring is loaded from, in order,
-//! 1. `%LOCALAPPDATA%\ALXS-RL-Mod\keys.txt` (user drop-in, wins),
+//! 1. `~/.local/share/rshift/keys.txt` (user drop-in, wins),
 //! 2. the bundled resource `keys/keys.txt` (if a release ever ships one),
 //! 3. `src-tauri/resources/keys/keys.txt` (dev builds on this machine).
 //!
@@ -262,7 +262,7 @@ pub fn reload(app: &AppHandle) -> Arc<KeyRing> {
 }
 
 /// Merges the keys of a user-chosen file into the app's drop-in location
-/// (`%LOCALAPPDATA%\ALXS-RL-Mod\keys.txt`, read first) and reloads the
+/// (`~/.local/share/rshift/keys.txt`, read first) and reloads the
 /// ring. Malformed lines are skipped; a file without any key is refused.
 /// Returns (added, total).
 pub fn import_file(app: &AppHandle, source: &Path) -> AppResult<(usize, usize)> {

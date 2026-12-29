@@ -2,7 +2,7 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Command, Copy, Minus, Square, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import appLogo from "@/assets/alxs-rl-mod-logo-source.png";
+import appLogo from "@/assets/rshift-logo.png";
 import { Kbd } from "@/components/ui/feedback";
 import { isTauri } from "@/lib/ipc";
 import { useUi } from "@/stores/ui";

@@ -50,7 +50,7 @@ function Row({ line }: { line: LogLine }) {
       <span className="text-fg-subtle tabular-nums">{shortTime(line.time)}</span>
       <span className={LEVEL_STYLE[line.level]}>{line.time ? line.level : ""}</span>
       <span className="truncate text-fg-subtle" title={line.target ?? undefined}>
-        {line.target?.replace(/^alxs_rl_mod_lib::/, "") ?? ""}
+        {line.target?.replace(/^rshift_lib::/, "") ?? ""}
       </span>
       <span className={cn("break-words whitespace-pre-wrap", line.level === "error" && "text-danger")}>
         {line.message}

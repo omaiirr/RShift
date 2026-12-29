@@ -3,7 +3,7 @@
 //! stats need (boost pickups, demolitions, goals) plus the game's own
 //! per-player counters.
 //!
-//! Network notes (see `docs_rl/replay_stats.md`):
+//! Network notes (see `docs/rl/replay_stats.md`):
 //! - Positions/velocities come from `RBActor_TA:ReplicatedRBState`, sent only
 //!   when they change enough: values are carried forward between updates.
 //! - Every keyframe (10 s) re-announces all actors with the same ids and

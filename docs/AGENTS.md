@@ -1,6 +1,6 @@
-# RShift — project instructions (Linux fork of ALXS-RL-Mod)
+# RShift — project instructions
 
-Desktop app (Tauri 2 + React 19 + npm; upstream used Bun) to customise Rocket League on Linux: item swaps,
+Desktop app (Tauri 2 + React 19 + npm) to customise Rocket League on Linux: item swaps,
 colour palette, custom decals, presets, map library, match tracker.
 **Read `docs/ARCHITECTURE.md` before changing anything** — it is the contract
 between modules (IPC command names, write layer, conventions).
@@ -15,7 +15,7 @@ between modules (IPC command names, write layer, conventions).
   `base::security` (allowlist: map sources, marketplace, key list).
 - **No MMR in public builds.** Everything MMR (tracker.gg) lives in
   `src-tauri/src/personal/` + `src/personal/`, compiled only with
-  `--features personal` / `ALXS_EDITION=personal` for the maintainer's own
+  `--features personal` / `RSHIFT_EDITION=personal` for the maintainer's own
   build. Never import it outside the gates, never ship or upload that build.
   See `docs/PERSONAL_EDITION.md`.
 - **Reversible.** Game files are written only through `game::writer`
@@ -37,24 +37,24 @@ between modules (IPC command names, write layer, conventions).
 - `src-tauri/src/{maps,stats,extras,multi}` — maps, tracker, launch, misc,
   modded multiplayer (Rocket Plugin over Tailscale, `docs/MULTIPLAYER.md`).
 - `src/` — React front-end; one folder per feature in `src/features/`.
-- `docs_rl/` — reverse-engineering notes on game formats (keep, extend).
+- `docs/rl/` — reverse-engineering notes on game formats (keep, extend).
 - `site/` — GitHub Pages website (`python site/build.py`), `docs/RELEASING.md` — how to ship.
 
 ## Commands
 
-- `npm install` then `npm run app` (Tauri dev) · `npm run prod` (Linux bundle)
-- Personal edition (local only): `npm run app:personal` · `npm run prod:personal`
-- `npm run typecheck` · `npm run lint` · `cd src-tauri && cargo test` (also `--features personal`)
-- Linux fork notes: app data in `~/.local/share/rshift/`, config in `~/.config/rshift/` (`base::paths`); install detection (`game::install`) is manual → Epic (native + Wine-prefix `*.item`, Windows paths resolved against `drive_c`) → Heroic (`legendaryConfig/legendary/installed.json`, `GamesConfig/Sugar.json`, then a bounded `CookedPCConsole` scan of `defaultInstallPath` — Heroic's recorded `install_path` can be stale after a drive move, so candidates are always validated) → Steam (VDF) → Lutris probe; detection is memoised per process. The standalone binary must be built with `npx tauri build --no-bundle` (the CLI enables Tauri's `custom-protocol` feature, which embeds `dist/`; a plain `cargo build --release` silently produces a *dev* binary that expects Vite on `127.0.0.1:1420` and shows “Could not connect to 127.0.0.1”); updater plugin registered on Windows release builds only (no signed Linux endpoint yet — never point it at upstream releases); `/multi` and `/replays` hidden from nav for MVP (routes kept). See `NOTICE.md`.
+- `npm install` then `npm run app` (Tauri dev) · `npm run prod` (Linux .deb/AppImage bundle)
+- `npm run typecheck` · `npm run lint` · `cd src-tauri && cargo test`
+- English-only build (no French locales). Releases: push a `vX.Y.Z` tag; `.github/workflows/release.yml` builds a draft GitHub release (`.deb` + AppImage).
+- Linux notes: app data in `~/.local/share/rshift/`, config in `~/.config/rshift/` (`base::paths`); install detection (`game::install`) is manual → Epic (native + Wine-prefix `*.item`, Windows paths resolved against `drive_c`) → Heroic (`legendaryConfig/legendary/installed.json`, `GamesConfig/Sugar.json`, then a bounded `CookedPCConsole` scan of `defaultInstallPath` — Heroic's recorded `install_path` can be stale after a drive move, so candidates are always validated) → Steam (VDF) → Lutris probe; detection is memoised per process. The standalone binary must be built with `npx tauri build --no-bundle` (the CLI enables Tauri's `custom-protocol` feature, which embeds `dist/`; a plain `cargo build --release` silently produces a *dev* binary that expects Vite on `127.0.0.1:1420` and shows “Could not connect to 127.0.0.1”). The feature is also set in `Cargo.toml`, so plain release builds embed too. no auto-updater at all (plugin unlinked; Settings says so); `/multi` and `/replays` hidden from nav for MVP (routes kept). See `NOTICE.md`.
 
 ## Game-format knowledge
 
 - Cooked `.upk`: header tables AES-256-ECB encrypted (keys in
   `src-tauri/resources/keys/keys.txt`, gitignored), body = RL chunked zlib.
   Since 2026-08, new items are "fully encrypted" (AES-CTR header + chunks,
-  per-package nonces): see `docs_rl/package_encryption.md`. The game picks
+  per-package nonces): see `docs/rl/package_encryption.md`. The game picks
   the key by package name — re-encrypt with the target's key.
-  See `docs_rl/palette.md`, `docs_rl/custom_decals*.md`.
+  See `docs/rl/palette.md` and `docs/rl/cross_body_decals.md`.
 - `TAGame.upk` holds the colour palettes (not AES-encrypted).
 - Package renames must be length-preserving (null-pad) or re-point to a
   longer FName slot (see `upk::rename`).

@@ -132,7 +132,7 @@
     "downloaded": "\"{{name}}\" added to your library",
     "openMaps": "Open Maps",
     "needsRepair": "The host plays this map repaired with mapping v{{version}}: create the same repaired copy (identical file guaranteed).",
-    "repairUnavailable": "The host repaired this map with mapping v{{version}}, which your app does not have yet: update ALXS-RL-Mod.",
+    "repairUnavailable": "The host repaired this map with mapping v{{version}}, which your app does not have yet: update RShift.",
     "repair": "Repair (v{{version}})",
     "repairedNote": "Repaired like the host's (v{{version}})."
   },
@@ -219,7 +219,7 @@
         "body": "Click Install next to Rocket Plugin in \"Before playing\": BakkesMod's plugin installer opens and asks you to confirm.\nWithout it, open the plugin's bakkesplugins page and use its Install button.\nIn game, BakkesMod (F2) → Plugins shows whether Rocket Plugin is enabled; its own window has a key you can set there."
       },
       "app": {
-        "title": "ALXS-RL-Mod (every player)",
+        "title": "RShift (every player)",
         "body": "Each player needs this app, ideally the same version: it installs the map, starts everything and turns the invite code into a connection.\nOn each PC, open this page once: the checklist must be all green before hosting or joining."
       },
       "maps": {

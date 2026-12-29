@@ -1,4 +1,4 @@
-//! RShift backend (Linux fork of ALXS-RL-Mod, GPL-3.0-or-later). See `docs/ARCHITECTURE.md` for the module map and
+//! RShift backend (GPL-3.0-or-later). See `docs/ARCHITECTURE.md` for the module map and
 //! the IPC contract.
 
 pub mod base;
@@ -57,14 +57,7 @@ pub fn run() {
             }
         }));
     }
-    // Release builds only: dev builds have no signed update to install, and
-    // the personal edition must never be replaced by a public release.
-    // Linux fork: not registered — there is no signed RShift update endpoint
-    // yet, and the upstream endpoint must never replace this build.
-    #[cfg(all(not(debug_assertions), not(feature = "personal"), windows))]
-    {
-        builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
-    }
+    // No automatic updater is registered in RShift.
     builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())

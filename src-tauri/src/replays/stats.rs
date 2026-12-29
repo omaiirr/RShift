@@ -1,6 +1,6 @@
 //! Advanced per-replay stats, computed from a [`Timeline`] by pure
 //! functions: possession, boost, movement, positioning, demolitions and a
-//! position heatmap. Formulas and constants: `docs_rl/replay_stats.md`.
+//! position heatmap. Formulas and constants: `docs/rl/replay_stats.md`.
 //!
 //! Time-based stats only count live play (`FrameSample::active`): no
 //! kickoff countdown, no goal celebration. Boost pickups count whenever

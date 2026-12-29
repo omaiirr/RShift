@@ -1,7 +1,7 @@
 //! Invite codes: what a friend needs to join a hosted game — the host's
 //! tailnet address and which map to install (and over which Labs arena).
 //!
-//! Format: `ALXS-MULTI-` + base64url(JSON). Everything is validated on
+//! Format: `RSHIFT-MULTI-` + base64url(JSON). Everything is validated on
 //! decode: the address and port end up in a console command.
 
 use std::net::Ipv4Addr;
@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 use crate::base::error::{AppError, AppResult};
 use crate::maps::model::{normalize_target, RemoteSource};
 
-pub const PREFIX: &str = "ALXS-MULTI-";
+pub const PREFIX: &str = "RSHIFT-MULTI-";
 pub const VERSION: u8 = 1;
 /// Rocket Plugin's default game port (`DEFAULT_PORT` in RocketPlugin.h).
 pub const DEFAULT_PORT: u16 = 7777;
@@ -58,7 +58,7 @@ pub fn decode(code: &str) -> AppResult<Invite> {
     let compact: String = code.chars().filter(|c| !c.is_whitespace()).collect();
     let body = compact
         .strip_prefix(PREFIX)
-        .ok_or_else(|| bad("not an ALXS-RL-Mod invite"))?;
+        .ok_or_else(|| bad("not an RShift invite"))?;
     if body.len() > 4096 {
         return Err(bad("too long"));
     }
@@ -163,7 +163,7 @@ mod tests {
     #[test]
     fn rejects_bad_codes() {
         assert!(decode("hello").is_err());
-        assert!(decode("ALXS-MULTI-!!!").is_err());
+        assert!(decode("RSHIFT-MULTI-!!!").is_err());
         let mut i = sample();
         i.map.target = "../../Engine.upk".into();
         assert!(decode(&encode(&i).unwrap()).is_err());

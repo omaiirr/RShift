@@ -14,7 +14,7 @@ takes their own file.
 Both are validated and merged (existing keys are kept). The app looks for it,
 in order:
 
-1. `%LOCALAPPDATA%\ALXS-RL-Mod\keys.txt` (user drop-in, wins),
+1. `~/.local/share/rshift/keys.txt` (user drop-in, wins),
 2. `src-tauri/resources/keys/keys.txt` (dev builds, read from disk).
 
 Without keys the app still works for maps, palette, stats and presets; item

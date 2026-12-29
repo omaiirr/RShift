@@ -10,7 +10,7 @@ import { setLocale } from "@/lib/i18n";
 import { arenaLabel, formatClock, type SessionState, sessionStateSchema } from "./api";
 
 // Personal edition only (docs/PERSONAL_EDITION.md): team MMR and your MMR.
-const OverlayRatings = __ALXS_PERSONAL__
+const OverlayRatings = __RSHIFT_PERSONAL__
   ? lazy(() => import("@/personal/tracker").then((m) => ({ default: m.OverlayRatings })))
   : null;
 

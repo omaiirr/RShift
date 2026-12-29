@@ -192,16 +192,10 @@
     }
   },
   "update": {
-    "title": "Update available",
-    "versions": "Version {{from}} → {{to}}",
-    "later": "Later",
-    "install": "Install",
-    "downloading": "Downloading…",
-    "installing": "Installing…",
-    "installed": "Installed. Restart the app to use the new version.",
-    "restart": "Restart",
-    "upToDate": "You have the latest version",
-    "check": "Check for updates"
+    "title": "Releases",
+    "noAutoUpdates": "No automatic updates — download new releases from GitHub.",
+    "check": "Check for updates",
+    "upToDate": "You have the latest version"
   },
   "colorPicker": {
     "wheel": "Colour wheel",

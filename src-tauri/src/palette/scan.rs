@@ -3,7 +3,7 @@
 //!
 //! Each picker is a `TArray<FLinearColor>`: `i32 count` then `count × 16`
 //! bytes of `f32 R, G, B, A` with `A = 1`. RL has three of them next to each
-//! other in the decompressed stream (see `docs_rl/palette.md`):
+//! other in the decompressed stream (see `docs/rl/palette.md`):
 //! the shared accent grid (105 = 15 hues × 7 shades), then the blue and
 //! orange primary grids (70 = 10 hues × 7 shades each). Smaller legacy
 //! arrays (18/28 entries) also exist and are ignored.

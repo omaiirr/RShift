@@ -44,7 +44,7 @@ fn temp_sibling(target: &Path) -> PathBuf {
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default();
-    target.with_file_name(format!(".{name}.alxs-tmp"))
+    target.with_file_name(format!(".{name}.rshift-tmp"))
 }
 
 pub fn write_atomic(target: &Path, bytes: &[u8]) -> AppResult<()> {

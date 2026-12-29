@@ -1,6 +1,6 @@
 //! 3D preview models of the car bodies and the ball, read from the user's
 //! install at runtime (nothing from the game is bundled) and cached as GLB
-//! under `%LOCALAPPDATA%\ALXS-RL-Mod\models\`, per target and game build.
+//! under `~/.local/share/rshift/models/`, per target and game build.
 //!
 //! - [`build`]: mesh → parts → GLB, skin size and 2D template;
 //! - [`assemble`]: material roles, Unreal → glTF axes, placement;

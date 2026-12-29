@@ -12,7 +12,7 @@
 //!   `BodySettings` entry is for.
 //!
 //! The result keeps the donor's name and key; it is a valid package of the
-//! same size. See `docs_rl/cross_body_decals.md`.
+//! same size. See `docs/rl/cross_body_decals.md`.
 
 use crate::base::{AppError, AppResult};
 use crate::decals::targets::Retarget;
@@ -119,16 +119,16 @@ mod tests {
     use crate::decals::{pipeline, targets};
 
     /// Offline check on the real game files (`RL_COOKED` = CookedPCConsole,
-    /// `ALXS_KEYS` = keys.txt): every cross-body donor builds for every
+    /// `RSHIFT_KEYS` = keys.txt): every cross-body donor builds for every
     /// target slot, re-opens with our engine under the target's key, imports
     /// what its body package exports, and declares the target body.
     /// `cargo test --release cross_body -- --ignored --nocapture`
     #[test]
     #[ignore = "needs the game files and keys"]
     fn cross_body_donors_build_on_real_files() {
-        let (Ok(cooked), Ok(keys)) = (std::env::var("RL_COOKED"), std::env::var("ALXS_KEYS"))
+        let (Ok(cooked), Ok(keys)) = (std::env::var("RL_COOKED"), std::env::var("RSHIFT_KEYS"))
         else {
-            eprintln!("RL_COOKED / ALXS_KEYS not set, skipped");
+            eprintln!("RL_COOKED / RSHIFT_KEYS not set, skipped");
             return;
         };
         let cooked = std::path::PathBuf::from(cooked);

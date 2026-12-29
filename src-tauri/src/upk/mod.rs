@@ -2,7 +2,7 @@
 //! import/export tables, RL chunked-zlib bodies, tagged properties,
 //! textures, material parameters, renames and thumbnails.
 //!
-//! Format notes live in `docs_rl/` (palette.md, custom_decals*.md).
+//! Format notes live in `docs/rl/`.
 //! Everything here is pure data manipulation; writing into the game install
 //! is the job of `game::writer`.
 

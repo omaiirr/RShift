@@ -2,7 +2,7 @@
 //! the material of each section.
 //!
 //! Native layout after the tagged properties (Rocket League, package
-//! version 868; see `docs_rl/skeletal_mesh.md`):
+//! version 868; see `docs/rl/skeletal_mesh.md`):
 //!
 //! ```text
 //! FBoxSphereBounds (28) · i32 BodySetup · kDOP tree (FBox root without

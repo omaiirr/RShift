@@ -3,7 +3,7 @@
 //!
 //! `cargo run --release --example model_export -- <CookedPCConsole dir> <out dir> [target…]`
 //! (all targets by default). Keys: `resources/keys/keys.txt`, else
-//! `%LOCALAPPDATA%\ALXS-RL-Mod\keys.txt`.
+//! `~/.local/share/rshift/keys.txt`.
 use rshift_lib::models::{self, targets};
 use rshift_lib::upk::keys::KeyRing;
 
@@ -14,11 +14,8 @@ fn main() {
         std::process::exit(2);
     };
     let wanted: Vec<String> = args.collect();
-    let local = std::env::var_os("LOCALAPPDATA").map(|d| {
-        std::path::PathBuf::from(d)
-            .join("ALXS-RL-Mod")
-            .join("keys.txt")
-    });
+    let local = std::env::var_os("LOCALAPPDATA")
+        .map(|d| std::path::PathBuf::from(d).join("RShift").join("keys.txt"));
     let keys = std::fs::read_to_string(concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/resources/keys/keys.txt"

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://alxs-github.github.io/ALXS-RL-Mod/sitemap.xml

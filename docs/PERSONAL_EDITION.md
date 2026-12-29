@@ -34,7 +34,7 @@ match (research of 2026-09-29):
   redirection and a system proxy around the certificate pinning of PsyNet.
   Clear breach of the Epic terms ("circumvent … security"), ban risk, and
   VelocityRL even ships the private keys of its Epic login certificates.
-  Out of scope for both editions (`CLAUDE.md`, non-negotiables).
+  Out of scope for both editions (`docs/AGENTS.md`, non-negotiables).
 
 The public edition therefore has no MMR at all. The personal edition keeps
 the tracker.gg features for the maintainer's own use, at their own risk.
@@ -46,7 +46,7 @@ Everything MMR is in two folders, compiled into the personal edition only:
 | Side | Folder | Gate |
 |---|---|---|
 | Rust | `src-tauri/src/personal/` (`browser`, `mmr`, `lobby`, `ratings`, `service`, `commands`) | Cargo feature `personal` (`#[cfg(feature = "personal")] pub mod personal;` in `lib.rs`) |
-| Front-end | `src/personal/` (`api`, `queries`, `i18n`, `locales/`, `components/`) | Vite constant `__ALXS_PERSONAL__` (`ALXS_EDITION=personal`), lazy imports |
+| Front-end | `src/personal/` (`api`, `queries`, `i18n`, `locales/`, `components/`) | Vite constant `__RSHIFT_PERSONAL__` (`RSHIFT_EDITION=personal`), lazy imports |
 
 Rules:
 
@@ -55,11 +55,11 @@ Rules:
      (`init`, `on_game_session_start`, `on_live`, `on_match_recorded`,
      `on_session_reset`), which are empty functions without the feature.
    - Front-end: only through
-     `__ALXS_PERSONAL__ ? lazy(() => import("@/personal/tracker")…) : null`.
-     `__ALXS_PERSONAL__` is replaced by a literal at build time, so the
+     `__RSHIFT_PERSONAL__ ? lazy(() => import("@/personal/tracker")…) : null`.
+     `__RSHIFT_PERSONAL__` is replaced by a literal at build time, so the
      public bundle contains neither the branch nor the chunk.
 2. **The few gated items outside those folders** carry a
-   `#[cfg(feature = "personal")]` or a `__ALXS_PERSONAL__` check:
+   `#[cfg(feature = "personal")]` or a `__RSHIFT_PERSONAL__` check:
    - `lib.rs`: the `personal` module, its commands in `generate_handler!`,
      and no updater plugin in the personal edition;
    - `base::security`: `Purpose::Ratings`, `RATING_HOSTS`, tracker.gg in
@@ -82,7 +82,7 @@ Rules:
    (namespace `personal`, registered by `src/personal/i18n.ts`), not in
    `src/features/*/locales/`, so they are not in the public bundle. The EN/FR
    parity test covers them.
-5. **Data**: `%LOCALAPPDATA%\ALXS-RL-Mod\stats\ratings.json` (MMR lines;
+5. **Data**: `~/.local/share/rshift/stats/ratings.json` (MMR lines;
    taken over once from the old `session.json`), event
    `personal://ratings`, commands `mmr_lookup` and `ratings_state`.
 
@@ -95,7 +95,7 @@ Rules:
   - Clippy and tests run with and without `--features personal`, so the
     personal edition keeps compiling.
 - `release.yml`
-  - Refuses to run with `ALXS_EDITION` set, runs the bundle guard before
+  - Refuses to run with `RSHIFT_EDITION` set, runs the bundle guard before
     building.
   - *Public binary guard* after the build: fails if the executable contains
     `api.tracker.gg`. The draft release is already created at that point:
@@ -115,10 +115,10 @@ bun run prod:personal    # installer
 ```
 
 - The installer is written to
-  `src-tauri/target/release/bundle/nsis/ALXS-RL-Mod_<version>_x64-setup.exe`,
+  `src-tauri/target/release/bundle/nsis/RShift_<version>_x64-setup.exe`,
   the same path as a public build. **Never upload it** (not to a release,
   not to a chat): build it, install it, move on.
-- Same app identity as the public edition (`com.alxs.rlmod`, same data
+- Same app identity as the public edition (`app.rshift.swaps`, same data
   folder): installing it replaces the public app on this machine, and
   installing a public release replaces it back.
 - It never updates itself (no updater plugin, no update check). To update,
@@ -135,7 +135,7 @@ bun run prod:personal    # installer
    `#[cfg(feature = "personal")]`.
 2. Front-end: code in `src/personal/`, exported from an entry module
    (e.g. `src/personal/tracker.ts`); public code loads it only behind
-   `__ALXS_PERSONAL__`. Strings in `src/personal/locales/`.
+   `__RSHIFT_PERSONAL__`. Strings in `src/personal/locales/`.
 3. Run both `cargo clippy --all-targets` and
    `cargo clippy --all-targets --features personal`, then `bun run build`
    and check the guard pattern finds nothing in `dist`.

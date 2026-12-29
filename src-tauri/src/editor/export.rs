@@ -23,9 +23,9 @@ use crate::editor::projects::{self, ProjectKind, RenderRole};
 use crate::editor::targets;
 
 /// `Group` of the packs made in the editor.
-pub const EDITOR_GROUP: &str = "ALXS Editor";
+pub const EDITOR_GROUP: &str = "RShift Editor";
 /// Marker written next to the `Template.json` of packs made in the editor.
-pub const MARKER_FILE: &str = ".alxs-editor.json";
+pub const MARKER_FILE: &str = ".rshift-editor.json";
 pub const BALL_IMAGE_FILE: &str = "diffuse.png";
 pub const PACK_NAME_MAX_CHARS: usize = 64;
 

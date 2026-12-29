@@ -191,10 +191,8 @@ fn epic_install_location(json: &serde_json::Value) -> Option<String> {
 /// Windows path (`C:\Games\…`) inside a Wine prefix. Resolve the latter
 /// against the prefix's `drive_c` (the manifest lives under it).
 fn resolve_epic_location(manifest: &Path, location: &str) -> PathBuf {
-    let windows_style = location.contains('\\')
-        || location
-            .get(1..3)
-            .is_some_and(|s| s == ":\\" || s == ":/");
+    let windows_style =
+        location.contains('\\') || location.get(1..3).is_some_and(|s| s == ":\\" || s == ":/");
     if !windows_style {
         return PathBuf::from(location);
     }
@@ -270,7 +268,9 @@ fn detect_epic() -> Option<PathBuf> {
             .into_iter()
             .flatten()
         {
-            if !entry.file_type().is_file() || entry.path().extension().and_then(|e| e.to_str()) != Some("item") {
+            if !entry.file_type().is_file()
+                || entry.path().extension().and_then(|e| e.to_str()) != Some("item")
+            {
                 continue;
             }
             let Ok(raw) = std::fs::read_to_string(entry.path()) else {
@@ -348,10 +348,7 @@ fn heroic_candidates() -> Vec<PathBuf> {
         }
     };
     if let Some(dir) = heroic_dir() {
-        for rel in [
-            "legendaryConfig/legendary/installed.json",
-            "installed.json",
-        ] {
+        for rel in ["legendaryConfig/legendary/installed.json", "installed.json"] {
             if let Ok(raw) = std::fs::read_to_string(dir.join(rel)) {
                 if let Ok(json) = serde_json::from_str::<serde_json::Value>(&raw) {
                     for candidate in parse_heroic_installed(&json) {
@@ -517,7 +514,10 @@ mod tests {
         make_install(dir.path(), &["TAGame.upk"]);
         let err = validate_user_root(dir.path()).unwrap_err();
         let msg = err.to_string();
-        assert!(msg.contains("Engine.upk") && msg.contains("Startup.upk"), "{msg}");
+        assert!(
+            msg.contains("Engine.upk") && msg.contains("Startup.upk"),
+            "{msg}"
+        );
         assert!(!msg.contains("TAGame.upk is"), "{msg}");
     }
 
@@ -548,13 +548,12 @@ mod tests {
     #[test]
     fn epic_windows_location_resolves_against_drive_c() {
         let manifest = Path::new("/home/u/Games/Heroic/Prefixes/RL/drive_c/ProgramData/Epic/EpicGamesLauncher/Data/Manifests/x.item");
-        let resolved = resolve_epic_location(
-            manifest,
-            r"C:\Program Files\Epic Games\rocketleague",
-        );
+        let resolved = resolve_epic_location(manifest, r"C:\Program Files\Epic Games\rocketleague");
         assert_eq!(
             resolved,
-            Path::new("/home/u/Games/Heroic/Prefixes/RL/drive_c/Program Files/Epic Games/rocketleague")
+            Path::new(
+                "/home/u/Games/Heroic/Prefixes/RL/drive_c/Program Files/Epic Games/rocketleague"
+            )
         );
         assert_eq!(
             resolve_epic_location(manifest, "/mnt/Games/rocketleague"),

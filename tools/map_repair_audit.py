@@ -1,6 +1,6 @@
 """Audit custom maps against the current game and draft map repair rules.
 
-Usage (see docs_rl/map_repair.md):
+Usage (see docs/rl/map_repair.md):
   python tools/map_repair_audit.py <game_index.tsv> <imports_dir> <CookedPCConsole> [v|rules]
 
   game_index.tsv : `cargo run --release --example asset_probe -- <keys> index <cooked> <tsv>`

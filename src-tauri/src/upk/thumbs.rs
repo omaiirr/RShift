@@ -3,7 +3,7 @@
 //! RL ships a small companion package per item (`<Asset>_T_SF.upk`) holding
 //! the icon texture. We decode its best readable mip (inline mips first —
 //! no `.tfc` read needed), downscale to ≤ 256 px and cache a PNG under
-//! `%LOCALAPPDATA%\ALXS-RL-Mod\catalog\thumbs\` (inside the asset-protocol
+//! `~/.local/share/rshift/catalog/thumbs/` (inside the asset-protocol
 //! scope, so the UI can display it directly).
 //! Misses are cached too (`.none` marker holding the build id and the key
 //! count) so a missing thumbnail costs one attempt per game build — and is

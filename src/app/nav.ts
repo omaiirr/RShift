@@ -32,10 +32,9 @@ export interface NavItem {
 
 /** Single source of truth for the sidebar, the router and the command palette.
  *
- * Linux fork: `/play` (in-app launching — explicitly out of MVP scope,
- * §2.1 of the handoff plan), `/multi` (BakkesMod multiplayer) and
+ * `/play` (in-app launching), `/multi` (BakkesMod multiplayer) and
  * `/replays` are hidden here (routes still exist in `router.tsx`);
- * personal MMR is already feature-gated out. Revisit in Phase 6. */
+ * personal MMR is already feature-gated out. */
 export const NAV: readonly NavItem[] = [
   {
     to: "/",
@@ -129,7 +128,7 @@ export const NAV: readonly NavItem[] = [
       "overlay",
       "stats",
       "session",
-      ...(__ALXS_PERSONAL__ ? ["mmr", "rank", "rang"] : []),
+      ...(__RSHIFT_PERSONAL__ ? ["mmr", "rank", "rang"] : []),
     ],
   },
   {

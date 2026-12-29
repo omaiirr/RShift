@@ -16,12 +16,63 @@ function short(path: string): string {
   return parts.length > 1 ? `${parts[parts.length - 1]} (${parts[0]})` : path;
 }
 
-/**
- * Versions of a map: the original (always kept) and one repaired copy per
- * mapping version. Pick the default, delete a copy, or create one with any
- * mapping version (latest by default). The map keeps its name, thumbnail
- * and settings.
- */
+interface RepairRowProps {
+  v: number;
+  label: string;
+  detail: string;
+  isDefault: boolean;
+  busyDefault: boolean;
+  busyDelete: boolean;
+  onSetDefault: (v: number) => void;
+  onDelete: (v: number) => void;
+  t: (key: string) => string;
+}
+
+function RepairRow({
+  v,
+  label,
+  detail,
+  isDefault,
+  busyDefault,
+  busyDelete,
+  onSetDefault,
+  onDelete,
+  t,
+}: RepairRowProps) {
+  return (
+    <li className="flex items-center justify-between gap-3 rounded-[7px] border border-line px-2.5 py-2">
+      <span className="min-w-0">
+        <span className="flex items-center gap-1.5 text-[13px] font-medium">
+          {label}
+          {isDefault ? <Badge tone="accent">{t("repair.default")}</Badge> : null}
+        </span>
+        <span className="block truncate text-xs text-fg-subtle">{detail}</span>
+      </span>
+      <span className="flex shrink-0 items-center gap-1">
+        {isDefault ? null : (
+          <Button size="sm" variant="ghost" loading={busyDefault} onClick={() => onSetDefault(v)}>
+            <Check />
+            {t("repair.makeDefault")}
+          </Button>
+        )}
+        {v === ORIGINAL_VARIANT ? null : (
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            className="hover:text-danger"
+            aria-label={t("repair.deleteCopy")}
+            title={t("repair.deleteCopy")}
+            loading={busyDelete}
+            onClick={() => onDelete(v)}
+          >
+            <Trash2 />
+          </Button>
+        )}
+      </span>
+    </li>
+  );
+}
+
 export function RepairDialog({ map, onClose }: { map: MapEntry | null; onClose: () => void }) {
   const { t } = useTranslation("maps");
   const { data: mappings = [] } = useRepairMappings();
@@ -42,48 +93,6 @@ export function RepairDialog({ map, onClose }: { map: MapEntry | null; onClose: 
   };
   const setDefault = (v: number) => map && update.mutate({ id: map.id, patch: { preferredVariant: v } });
 
-  const Row = ({ v, label, detail }: { v: number; label: string; detail: string }) => {
-    const isDefault = (map?.preferredVariant ?? 0) === v;
-    return (
-      <li className="flex items-center justify-between gap-3 rounded-[7px] border border-line px-2.5 py-2">
-        <span className="min-w-0">
-          <span className="flex items-center gap-1.5 text-[13px] font-medium">
-            {label}
-            {isDefault ? <Badge tone="accent">{t("repair.default")}</Badge> : null}
-          </span>
-          <span className="block truncate text-xs text-fg-subtle">{detail}</span>
-        </span>
-        <span className="flex shrink-0 items-center gap-1">
-          {isDefault ? null : (
-            <Button size="sm" variant="ghost" loading={update.isPending} onClick={() => setDefault(v)}>
-              <Check />
-              {t("repair.makeDefault")}
-            </Button>
-          )}
-          {v === ORIGINAL_VARIANT ? null : (
-            <Button
-              size="icon-sm"
-              variant="ghost"
-              className="hover:text-danger"
-              aria-label={t("repair.deleteCopy")}
-              title={t("repair.deleteCopy")}
-              loading={remove.isPending && remove.variables?.version === v}
-              onClick={() =>
-                map &&
-                remove.mutate(
-                  { id: map.id, version: v },
-                  { onSuccess: () => notify.success(t("repair.copyDeleted", { version: v })) },
-                )
-              }
-            >
-              <Trash2 />
-            </Button>
-          )}
-        </span>
-      </li>
-    );
-  };
-
   return (
     <Dialog open={map !== null} onOpenChange={(o) => !o && close()}>
       <DialogContent
@@ -95,9 +104,25 @@ export function RepairDialog({ map, onClose }: { map: MapEntry | null; onClose: 
           <section className="flex flex-col gap-2">
             <h3 className="text-xs font-semibold text-fg-muted">{t("repair.versions")}</h3>
             <ul className="flex flex-col gap-1.5">
-              <Row v={ORIGINAL_VARIANT} label={t("repair.original")} detail={t("repair.originalDetail")} />
+              <RepairRow
+                v={ORIGINAL_VARIANT}
+                label={t("repair.original")}
+                detail={t("repair.originalDetail")}
+                isDefault={(map?.preferredVariant ?? 0) === ORIGINAL_VARIANT}
+                busyDefault={update.isPending}
+                busyDelete={false}
+                onSetDefault={setDefault}
+                onDelete={(v) =>
+                  map &&
+                  remove.mutate(
+                    { id: map.id, version: v },
+                    { onSuccess: () => notify.success(t("repair.copyDeleted", { version: v })) },
+                  )
+                }
+                t={(key) => t(key)}
+              />
               {repairs.map((r) => (
-                <Row
+                <RepairRow
                   key={r.version}
                   v={r.version}
                   label={t("repair.repairedLabel", { version: r.version })}
@@ -105,6 +130,18 @@ export function RepairDialog({ map, onClose }: { map: MapEntry | null; onClose: 
                     count: r.fixes.length,
                     when: formatRelative(r.repairedAt),
                   })}
+                  isDefault={(map?.preferredVariant ?? 0) === r.version}
+                  busyDefault={update.isPending}
+                  busyDelete={remove.isPending && remove.variables?.version === r.version}
+                  onSetDefault={setDefault}
+                  onDelete={(v) =>
+                    map &&
+                    remove.mutate(
+                      { id: map.id, version: v },
+                      { onSuccess: () => notify.success(t("repair.copyDeleted", { version: v })) },
+                    )
+                  }
+                  t={(key) => t(key)}
                 />
               ))}
             </ul>

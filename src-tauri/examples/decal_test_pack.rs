@@ -55,7 +55,7 @@ fn main() {
 }
 
 fn write_pack(root: &std::path::Path, folder: &str, body_id: i32) {
-    let dir = root.join("ALXS Hybrid Test").join(folder);
+    let dir = root.join("RShift Hybrid Test").join(folder);
     std::fs::create_dir_all(&dir).unwrap();
 
     let art = RgbaImage::from_fn(SIZE, SIZE, |x, y| {
@@ -72,8 +72,8 @@ fn write_pack(root: &std::path::Path, folder: &str, body_id: i32) {
     art.save(dir.join("art.png")).unwrap();
     zones.save(dir.join("zones.png")).unwrap();
     let template = serde_json::json!({
-        format!("ALXS Hybrid Test ({folder})"): {
-            "Group": "ALXS",
+        format!("RShift Hybrid Test ({folder})"): {
+            "Group": "RShift",
             "BodyID": body_id,
             "SkinID": 0,
             "Body": { "1_Diffuse_Skin": "art.png", "2_Diffuse_Skin_Mask": "zones.png" },

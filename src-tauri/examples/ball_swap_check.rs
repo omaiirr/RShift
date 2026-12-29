@@ -25,7 +25,7 @@ fn main() {
         &SwapSpec {
             renames: &[],
             target_key: None,
-            cache_prefix: "AlxsBall",
+            cache_prefix: "RShiftBall",
             jobs: vec![SwapJob {
                 select: Select::Name("Ball_Default00_D".into()),
                 image: &image,

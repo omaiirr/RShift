@@ -185,7 +185,7 @@ pub fn write(scene: &Scene) -> Result<Vec<u8>, serde_json::Error> {
 
     let node_ids: Vec<usize> = (0..nodes.len()).collect();
     let mut doc = json!({
-        "asset": { "version": "2.0", "generator": "ALXS-RL-Mod" },
+        "asset": { "version": "2.0", "generator": "RShift" },
         "scene": 0,
         "scenes": [{ "nodes": node_ids }],
         "nodes": nodes,

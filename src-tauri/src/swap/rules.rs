@@ -3,7 +3,7 @@
 //! Rocket League only loads a cooked package whose internal name matches its
 //! file name, so the wanted package is renamed to the owned package's name
 //! before being written over it. Rules proven byte-identical to rlpeak's
-//! output (see `docs_rl/` and the legacy `upk_renamer` tests):
+//! output (see `docs/rl/` and the legacy `upk_renamer` tests):
 //! - wheels, boosts and most slots: rename the base name AND the `_SF` name;
 //! - decals: rename the base name only — the `_SF` FName is referenced by the
 //!   package's own asset lookups and must keep resolving.

@@ -161,7 +161,14 @@ pub fn apply_with_id(app: &AppHandle, req: &SwapRequest, id: &str) -> AppResult<
         writer::install_file(app, Owner::Swap, id, &path, Placement::NewFile, bytes)?;
     }
     let target = install.cooked_dir.join(&built.owned.package);
-    writer::install_file(app, Owner::Swap, id, &target, Placement::RootReplace, &built.out)?;
+    writer::install_file(
+        app,
+        Owner::Swap,
+        id,
+        &target,
+        Placement::RootReplace,
+        &built.out,
+    )?;
 
     Ok(ActiveSwap {
         id: id.to_string(),

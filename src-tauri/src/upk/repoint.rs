@@ -1,6 +1,6 @@
 //! Import re-pointing — makes a cooked package reference other objects than
 //! the ones it was cooked against (e.g. an Octane decal pointed at the
-//! Venom's body textures, see `docs_rl/cross_body_decals.md`).
+//! Venom's body textures, see `docs/rl/cross_body_decals.md`).
 //!
 //! An import is identified by its full path (`Body_Octane_Textures.Pepe_Body_D`)
 //! and moved to another full path (`Body_Venom_Textures.Venom_Body00_D`):

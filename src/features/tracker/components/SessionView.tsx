@@ -13,7 +13,7 @@ import { arenaLabel, formatClock, type LiveMatch, type MatchRecord, type Session
 import { useResetSession, useStatsStatus, useTrackerSession } from "../queries";
 
 // Personal edition only (docs/PERSONAL_EDITION.md): your MMR and the lobby ranks.
-const SessionRatings = __ALXS_PERSONAL__
+const SessionRatings = __RSHIFT_PERSONAL__
   ? lazy(() => import("@/personal/tracker").then((m) => ({ default: m.SessionRatings })))
   : null;
 

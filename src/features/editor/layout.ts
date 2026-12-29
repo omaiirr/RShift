@@ -24,7 +24,7 @@ export const useEditorLayout = create<EditorLayout>()(
           return { showLayers: show, showInspector: show };
         }),
     }),
-    { name: "alxs-editor-layout" },
+    { name: "rshift-editor-layout" },
   ),
 );
 

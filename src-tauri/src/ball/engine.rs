@@ -143,7 +143,7 @@ pub fn apply(app: &AppHandle, pack_id: &str) -> AppResult<BallStatus> {
         &SwapSpec {
             renames: &[],
             target_key: None,
-            cache_prefix: "AlxsBall",
+            cache_prefix: "RShiftBall",
             jobs: vec![SwapJob {
                 select: Select::Name(BALL_TEXTURE.into()),
                 image: &image,

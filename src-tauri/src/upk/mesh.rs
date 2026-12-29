@@ -4,7 +4,7 @@
 //! Shared pieces live here: the geometry type, the vertex codecs (half
 //! floats, packed normals) and UE3's bulk-serialized arrays. The export
 //! layouts are in [`crate::upk::skeletal_mesh`] and
-//! [`crate::upk::static_mesh`]; `docs_rl/skeletal_mesh.md` describes them.
+//! [`crate::upk::static_mesh`]; `docs/rl/skeletal_mesh.md` describes them.
 //!
 //! Everything stays in Unreal space: centimetres, X forward, Y right, Z up
 //! (left-handed). Converting to another convention is the caller's job.

@@ -153,7 +153,7 @@ export class EditorScene {
         )
         .replace("#include <map_fragment>", ZONE_SHADER);
     };
-    this.bodyMaterial.customProgramCacheKey = () => "alxs-editor-body";
+    this.bodyMaterial.customProgramCacheKey = () => "rshift-editor-body";
 
     // Our listeners first: they decide whether the camera may orbit.
     this.listen(canvas, "pointerdown", (e) => this.onDown(e as PointerEvent));

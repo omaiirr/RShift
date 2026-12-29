@@ -49,7 +49,7 @@ pub fn open(app: &AppHandle) -> AppResult<()> {
         LABEL,
         WebviewUrl::App("index.html?window=overlay".into()),
     )
-    .title("ALXS-RL-Mod overlay")
+    .title("RShift overlay")
     .inner_size(p.width.clamp(240.0, 900.0), p.height.clamp(96.0, 600.0))
     .position(p.x, p.y)
     .decorations(false)

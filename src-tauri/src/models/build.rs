@@ -34,7 +34,7 @@ use crate::upk::{material, props, skeletal_mesh, static_mesh, texture, thumbs, B
 /// `2_Diffuse_Skin_Mask`, AlphaConsole `Diffuse` / `Skin`) is mapped with.
 /// Verified on the Octane: the body section's UV0 islands match the
 /// AlphaConsole body template pixel for pixel, UV2 differs (see
-/// `docs_rl/skeletal_mesh.md`).
+/// `docs/rl/skeletal_mesh.md`).
 pub const DECAL_UV_CHANNEL: usize = 0;
 /// Largest mip embedded for chassis / wheel textures.
 const PART_TEXTURE_MAX: u32 = 512;

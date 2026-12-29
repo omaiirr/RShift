@@ -19,8 +19,8 @@ use crate::base::error::{AppError, AppResult};
 use crate::base::{fsx, paths};
 
 pub const BLOCK_BEGIN: &str =
-    "// >>> ALXS-RL-Mod multiplayer (RCON for Rocket Plugin) - delete this block to undo";
-pub const BLOCK_END: &str = "// <<< ALXS-RL-Mod multiplayer";
+    "// >>> RShift multiplayer (RCON for Rocket Plugin) - delete this block to undo";
+pub const BLOCK_END: &str = "// <<< RShift multiplayer";
 /// Rocket Plugin's console command (`rp host …`, `rp join …`).
 pub const WHITELIST_COMMAND: &str = "rp";
 pub const DEFAULT_RCON_PORT: u16 = 9002;

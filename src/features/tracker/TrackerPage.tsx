@@ -10,7 +10,7 @@ import { ConnectionBadge, TrackerSettings } from "./components/TrackerSettings";
 type Tab = "session" | "stats" | "mmr" | "settings";
 
 // Personal edition only (docs/PERSONAL_EDITION.md): dropped from public builds.
-const MmrView = __ALXS_PERSONAL__
+const MmrView = __RSHIFT_PERSONAL__
   ? lazy(() => import("@/personal/tracker").then((m) => ({ default: m.MmrView })))
   : null;
 

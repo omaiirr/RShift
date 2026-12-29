@@ -10,7 +10,7 @@ Easy Anti-Cheat** (offline mode), so this never touches online play.
 |---|---|---|
 | Tailscale | Private network between the players (`100.x.y.z`), no port forwarding | each player |
 | BakkesMod + Rocket Plugin | Rocket Plugin hosts (`open <arena>?…?Lan?Listen`, port 7777) and joins (`start ip:port/?Lan`) | each player; the checklist's Install button runs BakkesMod's `plugininstaller.exe bakkesmod://install/26` (bakkesplugins id 26) |
-| ALXS-RL-Mod | installs the map, starts the game (no EAC) and BakkesMod's injector, sends the Rocket Plugin command | each player |
+| RShift | installs the map, starts the game (no EAC) and BakkesMod's injector, sends the Rocket Plugin command | each player |
 
 Every player needs the **same map file** on the **same Labs arena**: the host
 picks the arena on the host card, opens its level name
@@ -57,14 +57,14 @@ is never rewritten.
    injected, protocol change…), the session ends in `manual` and the UI
    shows the command to type in the BakkesMod console (F6).
 
-Invite code: `ALXS-MULTI-` + base64url(JSON `{v, host, port, hostName, map}`),
+Invite code: `RSHIFT-MULTI-` + base64url(JSON `{v, host, port, hostName, map}`),
 strictly validated (`multi::invite::decode`): the host is an IPv4, the arena
 a known Labs file, the map id alphanumeric — nothing free-form reaches the
 console command.
 
 ## Repaired maps
 
-Map repair (`docs_rl/map_repair.md`) is deterministic: same original file +
+Map repair (`docs/rl/map_repair.md`) is deterministic: same original file +
 same mapping version = same repaired file. The host picks the map variant
 (original or a repaired copy, default = the map's default; saved in host
 presets); the invite carries it as `repairVersion` (and, as before, the

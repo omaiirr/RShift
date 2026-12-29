@@ -1,5 +1,5 @@
 //! User palettes library: one JSON file per palette under
-//! `%LOCALAPPDATA%\ALXS-RL-Mod\palettes\library\`.
+//! `~/.local/share/rshift/palettes/library/`.
 //!
 //! Palettes created by the previous app (`palettes/pal_*/palette.json`,
 //! snake_case) are imported once at startup.
@@ -207,7 +207,7 @@ mod tests {
 
     #[test]
     fn legacy_format_converts() {
-        let raw = r#"{"id":"pal_1","name":"ALXS Rainbow","primary_blue":[{"r":255,"g":0,"b":0}],
+        let raw = r#"{"id":"pal_1","name":"RShift Rainbow","primary_blue":[{"r":255,"g":0,"b":0}],
             "primary_orange":[],"accent":[{"r":1,"g":2,"b":3}],"use_same_primary":true,
             "created_at":"2026-05-14T10:00:00Z","updated_at":"2026-05-15T10:00:00Z"}"#;
         let p = convert(serde_json::from_str(raw).unwrap());

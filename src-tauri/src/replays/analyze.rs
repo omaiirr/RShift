@@ -195,10 +195,10 @@ mod tests {
                     "{f:?}"
                 );
             }
-            let out = crate::replays::rename::rename_bytes(&data, "ALXS test — renommé").unwrap();
+            let out = crate::replays::rename::rename_bytes(&data, "RShift test — renommé").unwrap();
             crate::base::fsx::write_atomic(&copy, &out).unwrap();
             let back = std::fs::read(&copy).unwrap();
-            crate::replays::rename::verify(&back, "ALXS test — renommé").unwrap();
+            crate::replays::rename::verify(&back, "RShift test — renommé").unwrap();
             let full = boxcars::ParserBuilder::new(&back)
                 .always_check_crc()
                 .must_parse_network_data()

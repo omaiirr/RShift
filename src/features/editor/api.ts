@@ -73,7 +73,7 @@ export type RenderRole = "art" | "zones" | "ball" | "thumb";
 
 export const modelInfoSchema = z.object({
   target: z.string(),
-  /** Absolute GLB path under %LOCALAPPDATA%\ALXS-RL-Mod\models\. */
+  /** Absolute GLB path under ~/.local/share/rshift/models/. */
   glbPath: z.string(),
   skinSize: z.object({ width: z.number().int().positive(), height: z.number().int().positive() }),
   /** PNG in skin UV space, shown as the background guide. */

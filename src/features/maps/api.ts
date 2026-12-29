@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { launchIssueSchema } from "@/lib/launch-issue";
-import { remoteSourceSchema, type RemoteSource } from "./source";
+import { type RemoteSource, remoteSourceSchema } from "./source";
 
-export { remoteSourceSchema, type RemoteSource } from "./source";
+export { type RemoteSource, remoteSourceSchema } from "./source";
+
 import { call, callVoid } from "@/lib/ipc";
 
 // Mirrors src-tauri/src/maps/model.rs

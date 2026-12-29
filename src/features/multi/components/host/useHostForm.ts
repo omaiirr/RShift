@@ -13,9 +13,9 @@ export interface HostForm {
   variant: number | null;
 }
 
-const STORAGE_KEY = "alxs.multi.hostForm";
+const STORAGE_KEY = "rshift.multi.hostForm";
 /** Match options saved by the previous version of the host card. */
-const LEGACY_OPTIONS_KEY = "alxs.multi.matchOptions";
+const LEGACY_OPTIONS_KEY = "rshift.multi.matchOptions";
 
 const EMPTY: HostForm = {
   mapId: null,

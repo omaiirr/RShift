@@ -2,7 +2,7 @@
 //! the bind-pose geometry of LOD 0.
 //!
 //! Native layout after the tagged properties (Rocket League, package
-//! version 868 / licensee 32–34; see `docs_rl/skeletal_mesh.md`):
+//! version 868 / licensee 32–34; see `docs/rl/skeletal_mesh.md`):
 //!
 //! ```text
 //! FBoxSphereBounds (28) · TArray<i32> Materials · FVector MeshOrigin ·

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { useImportPreset } from "../queries";
 
-const PREFIX = "ALXS1:";
+const PREFIX = "RSHIFT1:";
 
 export function ImportDialog() {
   const { t } = useTranslation("presets");

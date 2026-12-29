@@ -241,7 +241,7 @@ pub fn apply(app: &AppHandle, req: &DecalApplyRequest) -> AppResult<DecalStatus>
                 &pipeline::SwapSpec {
                     renames: &targets::hybrid_renames(universal, target),
                     target_key,
-                    cache_prefix: "AlxsUniv",
+                    cache_prefix: "RShiftUniv",
                     jobs: vec![
                         pipeline::SwapJob {
                             select: pipeline::Select::Param(pipeline::ART_PARAM.into()),

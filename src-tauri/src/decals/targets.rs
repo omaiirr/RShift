@@ -57,7 +57,7 @@ pub struct Donor {
 /// import them from the body package (`body_package`), loaded with the car.
 pub struct Retarget {
     /// Stock package of the target body that exports every object the
-    /// imports move to (checked offline, `docs_rl/cross_body_decals.md`).
+    /// imports move to (checked offline, `docs/rl/cross_body_decals.md`).
     pub body_package: &'static str,
     /// `(path in the donor, path in the target body's package)`.
     pub imports: &'static [(&'static str, &'static str)],
@@ -393,7 +393,7 @@ pub const DONORS: &[DonorSpec] = &[
         universal: Some(Donor {
             // The longest name of the family: every target is then an
             // in-place, shorter rename (a longer one would have to recycle
-            // name slots the material uses, see `docs_rl/cross_body_decals.md`).
+            // name slots the material uses, see `docs/rl/cross_body_decals.md`).
             file: "skin_autospacestationgaming_00_SF.upk",
             package: "skin_autospacestationgaming_00",
             pattern: "autospacestationgaming",

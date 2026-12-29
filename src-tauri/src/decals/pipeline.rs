@@ -194,7 +194,7 @@ pub struct SwapSpec<'a> {
     pub renames: &'a [Rename],
     /// AES key of the stock package being replaced (see [`reencrypt_for_target`]).
     pub target_key: Option<AesKey>,
-    /// Prefix of our texture cache name (`AlxsDecal` → `AlxsDecal.tfc`).
+    /// Prefix of our texture cache name (`RShiftDecal` → `RShiftDecal.tfc`).
     pub cache_prefix: &'a str,
     pub jobs: Vec<SwapJob<'a>>,
 }
@@ -216,8 +216,8 @@ pub struct TextureSwap {
     pub inline_replaced: bool,
 }
 
-/// Same-length name for our texture cache (`Textures3` + `AlxsDecal` →
-/// `AlxsDecal`, `Textures2` + `AlxsBall` → `AlxsBall0`).
+/// Same-length name for our texture cache (`Textures3` + `RShiftDecal` →
+/// `RShiftDecal`, `Textures2` + `RShiftBall` → `RShiftBall0`).
 pub fn custom_cache_name(prefix: &str, source_len: usize) -> String {
     let base = format!("{prefix}0123456789");
     base[..source_len.clamp(4, base.len())].to_string()
@@ -454,7 +454,7 @@ pub fn build_hybrid(
         &SwapSpec {
             renames,
             target_key,
-            cache_prefix: "AlxsDecal",
+            cache_prefix: "RShiftDecal",
             jobs: vec![
                 SwapJob {
                     select: Select::Param(ART_PARAM.into()),
@@ -590,17 +590,20 @@ mod tests {
     #[test]
     fn custom_cache_name_keeps_the_length() {
         assert_eq!(
-            custom_cache_name("AlxsDecal", "Textures3".len()),
-            "AlxsDecal"
-        );
-        assert_eq!(custom_cache_name("AlxsDecal", "Textures".len()), "AlxsDeca");
-        assert_eq!(
-            custom_cache_name("AlxsDecal", "Textures10".len()),
-            "AlxsDecal0"
+            custom_cache_name("RShiftDecal", "Textures3".len()),
+            "RShiftDec"
         );
         assert_eq!(
-            custom_cache_name("AlxsBall", "Textures2".len()),
-            "AlxsBall0"
+            custom_cache_name("RShiftDecal", "Textures".len()),
+            "RShiftDe"
+        );
+        assert_eq!(
+            custom_cache_name("RShiftDecal", "Textures10".len()),
+            "RShiftDeca"
+        );
+        assert_eq!(
+            custom_cache_name("RShiftBall", "Textures2".len()),
+            "RShiftBal"
         );
     }
 
@@ -645,12 +648,12 @@ mod tests {
 
     /// Every donor → target package rename must fit without recycling a name
     /// slot the donor's body uses (that is what broke Esper's Super F3).
-    /// `RL_COOKED=<CookedPCConsole> ALXS_KEYS=<keys.txt> cargo test --release
+    /// `RL_COOKED=<CookedPCConsole> RSHIFT_KEYS=<keys.txt> cargo test --release
     /// renames_never_recycle_used_slots -- --ignored --nocapture`
     #[test]
     #[ignore = "needs the game files and keys"]
     fn renames_never_recycle_used_slots() {
-        let (Ok(cooked), Ok(keys)) = (std::env::var("RL_COOKED"), std::env::var("ALXS_KEYS"))
+        let (Ok(cooked), Ok(keys)) = (std::env::var("RL_COOKED"), std::env::var("RSHIFT_KEYS"))
         else {
             return;
         };

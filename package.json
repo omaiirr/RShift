@@ -2,7 +2,7 @@
   "name": "rshift",
   "private": true,
   "version": "0.1.0",
-  "description": "RShift \u2014 Rocket League item swaps for Linux (fork of ALXS-RL-Mod): file-based, no injection.",
+  "description": "RShift \u2014 Rocket League item swaps for Linux: file-based, no injection.",
   "license": "GPL-3.0-or-later",
   "keywords": [
     "rocket-league",
@@ -16,15 +16,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:personal": "ALXS_EDITION=personal vite",
     "build": "tsc --noEmit -p tsconfig.json && vite build",
-    "build:personal": "ALXS_EDITION=personal npm run build",
     "preview": "vite preview",
     "tauri": "tauri",
     "app": "tauri dev",
-    "app:personal": "tauri dev --features personal --config src-tauri/tauri.personal.conf.json",
     "prod": "tauri build",
-    "prod:personal": "tauri build --features personal --config src-tauri/tauri.personal.conf.json",
     "lint": "biome check src",
     "check": "biome check --write src",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
@@ -50,7 +46,6 @@
     "@tauri-apps/plugin-opener": "2.5.5",
     "@tauri-apps/plugin-os": "2.3.2",
     "@tauri-apps/plugin-process": "2.3.1",
-    "@tauri-apps/plugin-updater": "2.13.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -67,7 +62,7 @@
     "zustand": "^5.0.13"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.14",
+    "@biomejs/biome": "2.6.11",
     "@tailwindcss/vite": "^4.2.4",
     "@tauri-apps/cli": "2.12.0",
     "@types/node": "^24.0.0",

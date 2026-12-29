@@ -18,7 +18,7 @@ This is why our custom-decals work even now without color customization: RL appl
 
 AlphaConsole's PNG convention (`#FF0000 0% opacity = primary`, `#FF0000 100% = secondary`) is **AlphaConsole-specific**, not RL-native. AlphaConsole defined that convention so its injected runtime layer could substitute and recompose. We can't reuse it.
 
-RL natively uses a separate mask texture (see [custom_decals.md](./custom_decals.md) `PaintMaskInRGB`).
+RL natively uses a separate mask texture (see the decal mask notes in `cross_body_decals.md`).
 
 ## What was decrypted (batch 1)
 

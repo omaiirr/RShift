@@ -1,5 +1,5 @@
 //! Standard Soccar pitch constants (Unreal units, uu). Documented in
-//! `docs_rl/replay_stats.md`. Blue (team 0) defends the goal at `-y`.
+//! `docs/rl/replay_stats.md`. Blue (team 0) defends the goal at `-y`.
 
 /// Side walls at `x = ±SIDE_WALL_X`.
 pub const SIDE_WALL_X: f32 = 4096.0;

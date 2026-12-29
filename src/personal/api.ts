@@ -2,7 +2,7 @@
  * Personal edition only (see docs/PERSONAL_EDITION.md): MMR from tracker.gg.
  * Mirrors src-tauri/src/personal/{ratings,lobby,mmr,commands}.rs.
  * Never import this folder statically from public code: go through a
- * `__ALXS_PERSONAL__ ? lazy(() => import(...)) : null` gate.
+ * `__RSHIFT_PERSONAL__ ? lazy(() => import(...)) : null` gate.
  */
 import { z } from "zod";
 import { call } from "@/lib/ipc";

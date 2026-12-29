@@ -1,5 +1,5 @@
 //! Editor projects: the layer document, the images it uses and the last
-//! renders, one folder per project under `%LOCALAPPDATA%\ALXS-RL-Mod\editor\
+//! renders, one folder per project under `%LOCALAPPDATA%\RShift\editor\
 //! projects\<id>\`:
 //!
 //! - `project.json` — [`StoredProject`]; `doc` is the front-end's layer

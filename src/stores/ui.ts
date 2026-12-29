@@ -42,6 +42,6 @@ export const useUi = create<UiState>()(
       requestUpdateCheck: () => set((s) => ({ updateCheck: s.updateCheck + 1 })),
       setFocusMode: (focusMode) => set({ focusMode }),
     }),
-    { name: "alxs-ui", partialize: (s) => ({ sidebarCollapsed: s.sidebarCollapsed }) },
+    { name: "rshift-ui", partialize: (s) => ({ sidebarCollapsed: s.sidebarCollapsed }) },
   ),
 );

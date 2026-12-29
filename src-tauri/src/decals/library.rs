@@ -1,13 +1,13 @@
 //! Scans AlphaConsole-style decal libraries.
 //!
-//! Packs live in the app's own library (`%LOCALAPPDATA%\ALXS-RL-Mod\decals\
+//! Packs live in the app's own library (`~/.local/share/rshift/decals/
 //! library`, filled by the AlphaConsole import) plus any folder the user
 //! adds. Layout (the one AlphaConsole and RL-Designer already use):
 //! `<root>/<Pack>/<Body>/Template.json` + PNG files. `Template.json` is one
 //! object whose single key is the display name:
 //! `{ "Name (Octane)": { "Group", "BodyID", "SkinID", "Body": {role: file}, "Chassis": {…} } }`.
 //! The user's files are never moved; small previews are cached under
-//! `%LOCALAPPDATA%\ALXS-RL-Mod\decals\previews\` so the UI can show them.
+//! `~/.local/share/rshift/decals/previews\` so the UI can show them.
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};

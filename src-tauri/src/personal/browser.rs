@@ -8,7 +8,7 @@
 //! Isolation:
 //! - the page gets **no** Tauri capability (remote origin, no IPC);
 //! - navigation is limited to tracker.gg / Cloudflare hosts;
-//! - the result comes back by navigating to `https://alxs-result.invalid/…`,
+//! - the result comes back by navigating to `https://rshift-result.invalid/…`,
 //!   which `on_navigation` intercepts and cancels (never leaves the machine);
 //! - the payload is size-capped and parsed as untrusted JSON.
 
@@ -24,7 +24,7 @@ use url::Url;
 use crate::base::error::{AppError, AppResult};
 
 const LABEL: &str = "tracker-fetch";
-const RESULT_HOST: &str = "alxs-result.invalid";
+const RESULT_HOST: &str = "rshift-result.invalid";
 const TIMEOUT: Duration = Duration::from_secs(35);
 const MAX_PAYLOAD: usize = 512 * 1024;
 const ALLOWED_HOSTS: &[&str] = &["tracker.gg", "tracker.network", "challenges.cloudflare.com"];
@@ -50,8 +50,8 @@ fn script(request_id: &str, api_url: &str) -> String {
     let api = serde_json::to_string(api_url).unwrap_or_default();
     format!(
         r#"(() => {{
-  if (window.__alxsRunning === {id}) return;
-  window.__alxsRunning = {id};
+  if (window.__rshiftRunning === {id}) return;
+  window.__rshiftRunning = {id};
   const report = (ok, payload) => {{
     const q = new URLSearchParams({{ id: {id}, ok: ok ? "1" : "0", data: payload }});
     location.href = "https://{RESULT_HOST}/r?" + q.toString();
@@ -229,7 +229,7 @@ mod tests {
     fn result_navigation_is_captured_and_cancelled() {
         let (tx, mut rx) = oneshot::channel();
         pending().lock().unwrap().insert("abc".into(), tx);
-        let url = Url::parse("https://alxs-result.invalid/r?id=abc&ok=1&data=%7B%7D").unwrap();
+        let url = Url::parse("https://rshift-result.invalid/r?id=abc&ok=1&data=%7B%7D").unwrap();
         assert!(!on_navigation(&url));
         assert_eq!(rx.try_recv().unwrap(), Ok("{}".to_string()));
     }

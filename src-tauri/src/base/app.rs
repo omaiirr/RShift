@@ -33,7 +33,7 @@ pub fn app_info() -> AppResult<AppInfo> {
 }
 
 /// Zips logs + state files (no game files, no keys) into
-/// `%LOCALAPPDATA%\ALXS-RL-Mod\diagnostics\` and returns the zip path.
+/// `~/.local/share/rshift/diagnostics/` and returns the zip path.
 #[tauri::command]
 pub async fn diagnostics_export(app: AppHandle) -> AppResult<String> {
     tauri::async_runtime::spawn_blocking(move || build_diagnostics(&app))

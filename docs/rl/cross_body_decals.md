@@ -78,7 +78,7 @@ params applied to it are empty).
    within its budget).
 4. The regular hybrid build (`pipeline::build_hybrid`): package names →
    target slot (in place: target names must not be longer than
-   `skin_octane_classylady`), art and zones into `AlxsDecal.tfc`, header
+   `skin_octane_classylady`), art and zones into `RShiftDecal.tfc`, header
    re-encrypted with the target's key.
 
 Esper's **Super F3** (`Skin_NeoBike_FormulaIII`) is not offered: its name is
@@ -92,12 +92,12 @@ the longest-named universal (`skin_autospacestationgaming_00`, same 38
 imports / 112 exports) as donor, and `pipeline::build_swap` now refuses any
 rename that recycles a slot the body uses. Real-file check:
 `cargo test renames_never_recycle_used_slots -- --ignored` (with `RL_COOKED`,
-`ALXS_KEYS`). Karmine Corp (`skin_autokarminegroup_00`) is not a target: no
+`RSHIFT_KEYS`). Karmine Corp (`skin_autokarminegroup_00`) is not a target: no
 key opens it yet.
 
 ## Offline checks (pass)
 
-`RL_COOKED=<CookedPCConsole> ALXS_KEYS=<keys.txt> cargo test --release cross_body -- --ignored`
+`RL_COOKED=<CookedPCConsole> RSHIFT_KEYS=<keys.txt> cargo test --release cross_body -- --ignored`
 builds every target of the three bodies and checks: same size as the
 donor; opens with our engine; key = the stock target's key; target package
 names present; `ProductID` = body id; each moved import exists as an export
@@ -128,7 +128,7 @@ donor with enough spare texture exports).
 
 ## In-game test
 
-Library pack `ALXS Hybrid Test` (`examples/decal_test_pack.rs`), folders
+Library pack `RShift Hybrid Test` (`examples/decal_test_pack.rs`), folders
 `Venom`, `Roadhog`, `Esper`: rainbow art (hue along X, dark 128 px checker),
 zones = 160 px horizontal bands red / green / black. Apply it on the
 Decals page, equip the hijacked decal in game (Venom/Road Hog: **Flames**,

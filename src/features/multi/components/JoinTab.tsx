@@ -131,7 +131,7 @@ export function JoinTab({
         <Input
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          placeholder="ALXS-MULTI-…"
+          placeholder="RSHIFT-MULTI-…"
           spellCheck={false}
           className="font-mono text-xs"
         />

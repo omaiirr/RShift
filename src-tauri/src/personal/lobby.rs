@@ -97,8 +97,8 @@ mod tests {
     #[test]
     fn maps_platforms_to_tracker_profiles() {
         assert_eq!(
-            tracker_target("Epic|a1b2c3|0", "ALXS_RL"),
-            Some(("epic", "ALXS_RL".into()))
+            tracker_target("Epic|a1b2c3|0", "RSHIFT_RL"),
+            Some(("epic", "RSHIFT_RL".into()))
         );
         assert_eq!(
             tracker_target("Steam|76561198000000000|0", "Bob"),

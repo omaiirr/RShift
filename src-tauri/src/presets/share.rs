@@ -1,4 +1,4 @@
-//! Share codes: `ALXS1:` + base64url(deflate(compact JSON)).
+//! Share codes: `RSHIFT1:` + base64url(deflate(compact JSON)).
 //!
 //! Items are referenced by product id (identical on every install), the
 //! palette is embedded (a friend may not have it), the map by id only (maps
@@ -18,7 +18,7 @@ use crate::catalog::Slot;
 use crate::presets::model::Preset;
 use crate::swap::SwapRequest;
 
-pub const PREFIX: &str = "ALXS1:";
+pub const PREFIX: &str = "RSHIFT1:";
 /// Inflated payload cap — a real code is a few KB; refuse decompression bombs.
 const MAX_JSON_BYTES: u64 = 512 * 1024;
 
@@ -48,7 +48,7 @@ pub fn decode_wire(code: &str) -> AppResult<ShareV1> {
     let body = code
         .trim()
         .strip_prefix(PREFIX)
-        .ok_or_else(|| AppError::InvalidInput("not an ALXS-RL-Mod share code".into()))?;
+        .ok_or_else(|| AppError::InvalidInput("not an RShift share code".into()))?;
     let compressed = URL_SAFE_NO_PAD
         .decode(body.trim().trim_end_matches('='))
         .map_err(|_| AppError::InvalidInput("share code is damaged (base64)".into()))?;
@@ -151,8 +151,8 @@ mod tests {
     #[test]
     fn rejects_garbage() {
         assert!(decode_wire("hello").is_err());
-        assert!(decode_wire("ALXS1:!!!").is_err());
-        assert!(decode_wire("ALXS1:AAAA").is_err());
+        assert!(decode_wire("RSHIFT1:!!!").is_err());
+        assert!(decode_wire("RSHIFT1:AAAA").is_err());
     }
 
     #[test]

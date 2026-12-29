@@ -1,4 +1,4 @@
-//! One JSON file per preset in `%LOCALAPPDATA%\ALXS-RL-Mod\presets\`.
+//! One JSON file per preset in `~/.local/share/rshift/presets/`.
 
 use std::path::PathBuf;
 

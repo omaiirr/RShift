@@ -17,7 +17,7 @@ use tauri::AppHandle;
 
 use crate::base::{paths, AppResult};
 
-/// `%LOCALAPPDATA%\ALXS-RL-Mod\editor\projects`.
+/// `~/.local/share/rshift/editor/projects`.
 pub fn projects_root() -> AppResult<std::path::PathBuf> {
     paths::data_subdir("editor/projects")
 }

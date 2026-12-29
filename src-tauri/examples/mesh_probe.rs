@@ -1,4 +1,4 @@
-//! Dev probe for meshes (see `docs_rl/skeletal_mesh.md`):
+//! Dev probe for meshes (see `docs/rl/skeletal_mesh.md`):
 //! - `mesh_probe <cooked dir> <package>`: every export (class, size, outer);
 //! - `mesh_probe <cooked dir> <package> --meshes`: parses every SkeletalMesh /
 //!   StaticMesh (sections, UV ranges, wheel bones);

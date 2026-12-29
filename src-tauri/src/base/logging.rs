@@ -1,4 +1,4 @@
-//! Structured logging to `%LOCALAPPDATA%\ALXS-RL-Mod\logs` (daily rotation)
+//! Structured logging to `~/.local/share/rshift/logs` (daily rotation)
 //! and to stderr in debug builds. `RUST_LOG` overrides the default filter.
 
 use tracing_appender::non_blocking::WorkerGuard;

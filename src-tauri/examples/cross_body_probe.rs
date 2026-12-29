@@ -295,8 +295,8 @@ fn main() {
         let bytes = std::fs::read(&args[1]).expect("read");
         let pkg = Package::open(bytes, &ring).expect("open");
         let body = pkg.body().expect("body");
-        let refs = rshift_lib::upk::tables::name_ref_offsets(&pkg.header, &pkg.summary)
-            .expect("refs");
+        let refs =
+            rshift_lib::upk::tables::name_ref_offsets(&pkg.header, &pkg.summary).expect("refs");
         let header: std::collections::HashSet<i32> = refs
             .iter()
             .filter_map(|&o| read_i32(&pkg.header.plain, o))
@@ -325,9 +325,8 @@ fn main() {
     }
     if args.first().map(String::as_str) == Some("labels") {
         // labels <dir> <asset prefix>...: in-game names (EN / FR).
-        let products =
-            rshift_lib::catalog::game_db::read(std::path::Path::new(&args[1]), &ring)
-                .expect("coalesced");
+        let products = rshift_lib::catalog::game_db::read(std::path::Path::new(&args[1]), &ring)
+            .expect("coalesced");
         for p in products {
             let a = p.asset.to_lowercase();
             if args[2..].iter().any(|x| a.starts_with(&x.to_lowercase())) {

@@ -40,7 +40,7 @@
   "import": {
     "open": "Import",
     "title": "Import a preset",
-    "description": "Paste a code starting with ALXS1:",
+    "description": "Paste a code starting with RSHIFT1:",
     "paste": "Paste",
     "confirm": "Import preset",
     "invalid": "This doesn't look like a RShift code."

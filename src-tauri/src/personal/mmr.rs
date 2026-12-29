@@ -127,7 +127,7 @@ mod tests {
     #[test]
     fn parses_playlists() {
         let v = serde_json::json!({ "data": {
-        "platformInfo": { "platformUserHandle": "ALXS" },
+        "platformInfo": { "platformUserHandle": "RShift" },
         "segments": [
             { "type": "overview", "metadata": { "name": "Lifetime" } },
             { "type": "playlist", "metadata": { "name": "Ranked Doubles 2v2" }, "stats": {
@@ -139,7 +139,7 @@ mod tests {
                 "tier": { "metadata": { "iconUrl": "https://evil.example/x.png" } } } }
         ]}});
         let (name, lists) = parse_profile(&v);
-        assert_eq!(name.as_deref(), Some("ALXS"));
+        assert_eq!(name.as_deref(), Some("RShift"));
         assert_eq!(lists.len(), 2);
         assert_eq!(lists[0].rating, Some(1134));
         assert_eq!(lists[0].tier.as_deref(), Some("Champion II"));

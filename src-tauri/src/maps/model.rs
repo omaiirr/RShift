@@ -461,7 +461,7 @@ mod tests {
             "description": null,
             "tags": [],
             "source": { "kind": "bakkes_mod", "folder_name": "1500_Eversaxs_Olympics__made_by_gidek" },
-            "file_path": "C:\\Users\\old\\AppData\\Local\\ALXS-RL-Mod\\maps\\map_18ad606862c784f4\\map.upk",
+            "file_path": "C:\\Users\\old\\AppData\\Local\\RShift\\maps\\map_18ad606862c784f4\\map.upk",
             "thumbnail_path": null,
             "size_bytes": 453839110,
             "installed_at": "2026-05-07T19:50:29.807522600+00:00",

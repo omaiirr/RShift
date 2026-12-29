@@ -5,7 +5,7 @@
 //! - match recorded → your MMR again (tracker.gg lags a few minutes),
 //! - session reset → the MMR delta restarts.
 //!
-//! State: `%LOCALAPPDATA%\ALXS-RL-Mod\stats\ratings.json`.
+//! State: `~/.local/share/rshift/stats/ratings.json`.
 //! Event: `personal://ratings` (the whole [`RatingsState`]).
 
 use std::collections::HashMap;
