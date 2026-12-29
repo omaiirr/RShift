@@ -42,10 +42,10 @@ between modules (IPC command names, write layer, conventions).
 
 ## Commands
 
-- `npm install` then `npm run app` (Tauri dev) · `npm run prod` (Linux bundle)
-- Personal edition (local only): `npm run app:personal` · `npm run prod:personal`
-- `npm run typecheck` · `npm run lint` · `cd src-tauri && cargo test` (also `--features personal`)
-- Linux fork notes: app data in `~/.local/share/rshift/`, config in `~/.config/rshift/` (`base::paths`); install detection (`game::install`) is manual → Epic (native + Wine-prefix `*.item`, Windows paths resolved against `drive_c`) → Heroic (`legendaryConfig/legendary/installed.json`, `GamesConfig/Sugar.json`, then a bounded `CookedPCConsole` scan of `defaultInstallPath` — Heroic's recorded `install_path` can be stale after a drive move, so candidates are always validated) → Steam (VDF) → Lutris probe; detection is memoised per process. The standalone binary must be built with `npx tauri build --no-bundle` (the CLI enables Tauri's `custom-protocol` feature, which embeds `dist/`; a plain `cargo build --release` silently produces a *dev* binary that expects Vite on `127.0.0.1:1420` and shows “Could not connect to 127.0.0.1”); updater plugin registered on Windows release builds only (no signed Linux endpoint yet — never point it at upstream releases); `/multi` and `/replays` hidden from nav for MVP (routes kept). See `NOTICE.md`.
+- `npm install` then `npm run app` (Tauri dev) · `npm run prod` (Linux .deb/AppImage bundle)
+- `npm run typecheck` · `npm run lint` · `cd src-tauri && cargo test`
+- English-only build (no French locales). Releases: push a `vX.Y.Z` tag; `.github/workflows/release.yml` builds a draft GitHub release (`.deb` + AppImage).
+- Linux fork notes: app data in `~/.local/share/rshift/`, config in `~/.config/rshift/` (`base::paths`); install detection (`game::install`) is manual → Epic (native + Wine-prefix `*.item`, Windows paths resolved against `drive_c`) → Heroic (`legendaryConfig/legendary/installed.json`, `GamesConfig/Sugar.json`, then a bounded `CookedPCConsole` scan of `defaultInstallPath` — Heroic's recorded `install_path` can be stale after a drive move, so candidates are always validated) → Steam (VDF) → Lutris probe; detection is memoised per process. The standalone binary must be built with `npx tauri build --no-bundle` (the CLI enables Tauri's `custom-protocol` feature, which embeds `dist/`; a plain `cargo build --release` silently produces a *dev* binary that expects Vite on `127.0.0.1:1420` and shows “Could not connect to 127.0.0.1”). The feature is also set in `Cargo.toml`, so plain release builds embed too. no auto-updater at all (plugin unlinked; Settings says so); `/multi` and `/replays` hidden from nav for MVP (routes kept). See `NOTICE.md`.
 
 ## Game-format knowledge
 

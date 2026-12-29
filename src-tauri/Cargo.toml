@@ -1,6 +1,6 @@
 [package]
 name = "rshift"
-version = "0.1.0"
+version = "0.2.0"
 description = "Rocket League customisation — file-based, injection-free, local-first"
 authors = ["RShift contributors"]
 license = "GPL-3.0-or-later"
@@ -21,13 +21,12 @@ personal = []
 
 [dependencies]
 # App framework
-tauri = { version = "2", features = ["protocol-asset"] }
+tauri = { version = "2", features = ["protocol-asset", "custom-protocol"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
 tauri-plugin-os = "2"
 tauri-plugin-process = "2"
 tauri-plugin-single-instance = "2"
-tauri-plugin-updater = "2"
 
 # Serialization
 serde = { version = "1", features = ["derive"] }

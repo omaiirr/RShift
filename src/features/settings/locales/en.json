@@ -69,7 +69,7 @@
     "logs": "Logs",
     "showLogs": "Show logs",
     "logsHint": "Kept 30 days.",
-    "checkUpdates": "Check for updates"
+    "noAutoUpdates": "No automatic updates — download new releases from GitHub."
   },
   "stock": {
     "title": "Restore the stock game",

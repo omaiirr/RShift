@@ -1,145 +1,106 @@
 <div align="center">
 
-# RShift (Linux fork of ALXS-RL-Mod)
+<img src="docs/media/logo-256.png" alt="RShift logo" width="128" height="128" />
 
-> **Fork notice:** RShift is a Linux fork of
-> [ALXS-RL-Mod](https://github.com/ALXS-GitHub/ALXS-RL-Mod) (GPL-3.0-or-later,
-> see [`NOTICE.md`](NOTICE.md) and [`LICENSE`](LICENSE)), currently at
-> Phase 1 of the Linux port (build skeleton: renamed, XDG paths, Windows
-> packaging/updater removed). The upstream README follows below.
+# RShift
 
-<img src="docs/media/logo-256.png" alt="ALXS-RL-Mod logo" width="128" height="128" />
+**Rocket League item swaps on Linux — without injection, without network interception.**
 
-# ALXS-RL-Mod
-
-**Customize Rocket League without injection** — item swaps, custom decals in real colors,
-team color palettes, a custom ball, Workshop maps, presets and a live match tracker.
-
-[![Latest release](https://img.shields.io/github/v/release/ALXS-GitHub/ALXS-RL-Mod?label=download&color=1e6fff)](https://github.com/ALXS-GitHub/ALXS-RL-Mod/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/ALXS-GitHub/ALXS-RL-Mod/total?color=ff7a1a)](https://github.com/ALXS-GitHub/ALXS-RL-Mod/releases)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
-![Windows](https://img.shields.io/badge/platform-Windows%20(Epic%20Games)-0a0f1f)
+![Linux](https://img.shields.io/badge/platform-Linux%20(Epic%20via%20Heroic%2FSteam)-0a0f1f)
 ![Built with Tauri](https://img.shields.io/badge/built%20with-Tauri%202-24c8db)
-
-[**Download**](https://github.com/ALXS-GitHub/ALXS-RL-Mod/releases/latest) ·
-[Website](https://alxs-github.github.io/ALXS-RL-Mod/) ·
-[Français](README.fr.md)
-
-<img src="docs/media/hybrid-paint.jpg" alt="Rocket League Octane with a custom full-color decal: painted zones take the player's colors, the rest keeps the image's own colors" width="820" />
 
 </div>
 
-ALXS-RL-Mod is a free, open-source desktop app for **Rocket League on PC (Epic Games)**. It
-brings back what players used AlphaConsole and BakkesMod plugins for — cosmetic swaps,
-custom decals, custom balls, community maps — by working **only on your local game files**:
-no DLL injection, no network interception, no certificates. Every change is backed up and
-can be undone in one click.
+RShift is a free, open-source desktop app for **Rocket League on Linux**
+(Epic Games via the official launcher, Heroic, or Steam). It brings back
+what players used AlphaConsole and BakkesMod plugins for — cosmetic swaps,
+custom decals, custom balls, community maps — by working **only on your
+local game files**: no DLL injection, no network interception, no
+certificates. Every change is backed up and can be undone in one click.
 
-## Features
-
-| | |
-|---|---|
-| **Item swaps** | Equip an item you own, see any other one instead: wheels, boosts, decals, toppers, antennas, goal explosions and more. The catalog is built from your own game files. |
-| **Custom decals** | Use AlphaConsole-style decal packs. *Hybrid* decals keep the image in its **own colors** while chosen zones take your primary and accent colors (Octane, Dominus, Fennec), plus **universal** decals that fit every car. |
-| **Custom ball** | Put your own image on the standard ball. |
-| **Color palettes** | Replace the game's primary and accent color pickers with your own palette. |
-| **Workshop maps** | A library of community maps (bakkesplugins, Lethamyr, your own files). A map replaces a Labs arena, even while the game runs, and the original comes back in one click. |
-| **Presets** | Save a whole loadout (swaps, palette, decal, map) and switch in one click; share it with a code. |
-| **Match tracker** | Session record, live match and an in-game overlay from the game's official Stats API. |
-| **BakkesMod import** | Bring your Workshop maps, AlphaConsole decal packs and balls into the app, converted to real-color decals if you want. |
-| **Safe by design** | Backups for every file, "restore the stock game" in one click, automatic rebuild after game updates, auto-updates of the app itself. |
-
-<img src="docs/media/hybrid-sticker.jpg" alt="Custom decal preview in Rocket League's garage" width="820" />
-
-## How it works
-
-Rocket League loads cosmetics from cooked `.upk` packages. ALXS-RL-Mod rebuilds the few
-packages you customize (same size, same structure, a renamed donor where needed) and drops
-them where the game looks for overrides, or writes your texture into a small cache file of
-its own. The originals are kept in a backup folder and restored on demand, after a game
-update or when you uninstall the app.
+RShift is a Linux fork of [ALXS-RL-Mod](https://github.com/ALXS-GitHub/ALXS-RL-Mod)
+(GPL-3.0-or-later; see [`NOTICE.md`](NOTICE.md)). The UPK engine, writer
+layer and most features are upstream's; the fork adds Linux install
+detection (Epic/Heroic/Steam/Lutris), XDG paths, an export-only swap mode,
+and an English-only UI.
 
 **Only you see your changes**: other players see your real items.
 
 ## Install
 
-1. Download the latest `ALXS-RL-Mod_x.y.z_x64-setup.exe` from
-   [Releases](https://github.com/ALXS-GitHub/ALXS-RL-Mod/releases/latest) and run it.
-   The installer is not code-signed yet: if Windows SmartScreen shows up, click
-   *More info* → *Run anyway*.
-2. Start the app: it finds your Epic Games install of Rocket League.
-3. Click *Download keys* (see below) to enable item swaps, decals and the ball. Maps,
+1. Download the latest `.deb`/AppImage from
+   [Releases](https://github.com/omaiirr/RShift/releases) and install it
+   (the `.deb` needs `libwebkit2gtk-4.1`, `libgtk-3`, `libsoup3` — on Arch
+   they ship with the usual Tauri prerequisites).
+2. Start the app: it finds your Rocket League install automatically
+   (Epic/Heroic/Steam; or pick the folder in Settings).
+3. Click *Download keys* to enable item swaps, decals and the ball. Maps,
    palettes and the tracker work without them.
 
-The app updates itself when a new version is released.
+There is no auto-updater: download new releases manually from GitHub.
 
 ### About `keys.txt`
 
-Rocket League encrypts part of its packages. Reading and swapping items needs the AES keys
-of those packages, one base64 key per line, in a `keys.txt` file. **The app does not ship
-these keys.** In one click (welcome screen, *Items* or *Settings → Game files*) it downloads
-the list maintained by the modding community,
+Rocket League encrypts part of its packages. Reading and swapping items
+needs the AES keys of those packages, one base64 key per line, in a
+`keys.txt` file. **The app does not ship these keys.** In one click it
+downloads the list maintained by the modding community
 [Toga-Files](https://github.com/ShinyEmii/Toga-Files) (package keys) and
-[RL-UPKSuite](https://github.com/Martinii89/RL-UPKSuite) (it also holds the key of the item
-list the catalog is read from), checks every line and merges it
-with the keys you already have (none is ever removed). You can also import your own
-`keys.txt`. After a game update, the *Items* page suggests updating the keys when new items
-can't be read.
+[RL-UPKSuite](https://github.com/Martinii89/RL-UPKSuite) (it also holds
+the key of the item list the catalog is read from), checks every line and
+merges it with the keys you already have (none is ever removed). You can
+also import your own `keys.txt`. After a game update, the *Items* page
+suggests updating the keys when new items can't be read.
 
 ## FAQ
 
-**Can I get banned?** ALXS-RL-Mod never injects code into the game and never touches its
-network traffic; it only edits local files, and only you see the result. Still, modifying
-game files goes against the game's terms of use: use it at your own risk.
+**Can I get banned?** RShift never injects code into the game and never
+touches its network traffic; it only edits local files, and only you see
+the result. Still, modifying game files goes against the game's terms of
+use: use it at your own risk.
 
-**Does it work with Steam or on console?** Windows with the Epic Games version only for now.
+**Does it work with Steam or on console?** Linux (Epic via Heroic/Steam
+under Wine/Proton) only. Native Steam installs are detected too when
+present.
 
-**The game updated and my mods are gone.** The app notices the update and rebuilds swaps,
-palette, decals and ball automatically (you can turn that off in Settings).
+**The game updated and my mods are gone.** The app notices the update and
+rebuilds swaps, palette, decals and ball automatically (you can turn
+that off in Settings).
 
-**How do I remove everything?** *Settings → Restore the stock game*, or simply uninstall
-the app: the uninstaller puts the original files back first.
+**How do I remove everything?** *Settings → Restore the stock game*.
+A `.deb` uninstall does **not** restore by itself — run *Restore stock*
+in the app first, or use launcher *Verify*.
 
-**Where are my files?** `%LOCALAPPDATA%\ALXS-RL-Mod` (backups, libraries, logs, settings).
-Nothing is sent anywhere; network calls only happen when you download a map, a pack or
-the keys, or check for app updates.
+**Where are my files?** `~/.local/share/rshift` (backups, libraries,
+logs), config in `~/.config/rshift/config.json`. Nothing is sent
+anywhere; network calls only happen when you download a map, a pack or
+the keys.
 
 ## Build from source
 
-Requirements: [Bun](https://bun.sh), [Rust](https://rustup.rs) (stable) and the
-[Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for Windows.
+Requirements: [Node](https://nodejs.org) 20+, Rust stable, and the
+[Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for
+Linux (`webkit2gtk-4.1`, `gtk3`, `libsoup3`, `openssl`).
 
-```sh
-bun install
-bun run app        # development build with hot reload
-bun run prod       # release build + NSIS installer
-bun run typecheck && bun run lint && (cd src-tauri && cargo test)
+```bash
+npm install
+npm run app        # dev (Vite + Tauri)
+npm run prod       # Linux bundle (.deb/AppImage)
+cargo test --manifest-path src-tauri/Cargo.toml --lib
 ```
 
-For development, drop your `keys.txt` at `src-tauri/resources/keys/keys.txt` (ignored by git).
-Architecture and conventions: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Reverse-engineering
-notes on the game's formats: [docs_rl/](docs_rl/).
+The standalone binary must be built through the Tauri CLI
+(`npx tauri build --no-bundle`): a plain `cargo build --release` produces
+a dev-mode binary that expects the Vite dev server. The `custom-protocol`
+feature is enabled in `Cargo.toml`, which embeds the frontend either way.
 
-**Stack:** Tauri 2 · Rust · React 19 · TypeScript · Vite · Tailwind CSS 4 · TanStack Router & Query.
+## Credits & license
 
-## Contributing
+Forked from [ALXS-RL-Mod](https://github.com/ALXS-GitHub/ALXS-RL-Mod) by
+ALXS and contributors — GPL-3.0-or-later. RShift is distributed under the
+same license; see [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md).
+No AES keys, Shift assets or third-party branding are included.
 
-Issues and pull requests are welcome. For a bug, attach the diagnostics bundle
-(*Settings → Diagnostics bundle*) and, if the game crashed, its log (*Settings → Logs*).
-Never share your `keys.txt`.
-
-## Credits
-
-- AlphaConsole and its community of pack creators for the decal pack format.
-- The Rocket League modding community for the package format research and tools (RLUPKTool).
-- [bakkesplugins.com](https://bakkesplugins.com) and [Lethamyr](https://lethamyr.com) for the community maps.
-
-## Disclaimer
-
-ALXS-RL-Mod is a fan-made project. It is not affiliated with, endorsed, sponsored or approved
-by Psyonix or Epic Games. Rocket League and its assets are trademarks or registered trademarks
-of Psyonix LLC. The app ships no game files and no encryption keys.
-
-## License
-
-[GPL-3.0-or-later](LICENSE) © ALXS
+RShift is a fan-made tool. It is not affiliated with, endorsed, sponsored
+or approved by Psyonix, Epic Games, or ALXS.

@@ -57,14 +57,10 @@ pub fn run() {
             }
         }));
     }
-    // Release builds only: dev builds have no signed update to install, and
-    // the personal edition must never be replaced by a public release.
-    // Linux fork: not registered — there is no signed RShift update endpoint
-    // yet, and the upstream endpoint must never replace this build.
-    #[cfg(all(not(debug_assertions), not(feature = "personal"), windows))]
-    {
-        builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
-    }
+    // No auto-updater in the RShift fork: there is no signed update
+    // endpoint, and the upstream endpoint must never replace this build.
+    // The updater plugin is not a dependency at all (and the front-end
+    // UpdateDialog was removed), so nothing here registers it.
     builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Option 1: two opposing shift arrows (swap) -->
+  <rect width="512" height="512" rx="96" fill="#08090d"/>
+  <g fill="#f4f4f7">
+    <path d="M132 196 L252 116 L252 164 L380 164 L380 228 L252 228 L252 276 Z"/>
+  </g>
+  <g fill="#7c6cff">
+    <path d="M380 316 L260 396 L260 348 L132 348 L132 284 L260 284 L260 236 Z"/>
+  </g>
+</svg>

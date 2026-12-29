@@ -188,8 +188,8 @@ fn main() {
             ))
             .unwrap_or_default();
             let ring = rshift_lib::upk::KeyRing::from_text(&keys, None);
-            let pkg = rshift_lib::upk::Package::open(std::fs::read(&path).unwrap(), &ring)
-                .expect("open");
+            let pkg =
+                rshift_lib::upk::Package::open(std::fs::read(&path).unwrap(), &ring).expect("open");
             if rest.first().map(String::as_str) == Some("--who") {
                 // Where exports with these exact names live (class + outer).
                 // `in:<Name>` lists the children of exports named <Name>

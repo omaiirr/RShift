@@ -66,9 +66,10 @@ pub fn start_no_eac(app: &AppHandle, rl: &RlInstall) -> AppResult<NoEacStart> {
         InstallSource::Epic => Ok(NoEacStart::InEpic {
             launcher_opened: open_epic_launcher(app),
         }),
-        InstallSource::Steam | InstallSource::Manual | InstallSource::Heroic | InstallSource::Lutris => {
-            spawn_no_eac(rl).map(NoEacStart::Spawned)
-        }
+        InstallSource::Steam
+        | InstallSource::Manual
+        | InstallSource::Heroic
+        | InstallSource::Lutris => spawn_no_eac(rl).map(NoEacStart::Spawned),
     }
 }
 
@@ -146,7 +147,9 @@ pub fn method_for(source: InstallSource, with_eac: bool) -> LaunchMethod {
         (false, _) => LaunchMethod::Direct,
         (true, InstallSource::Epic) => LaunchMethod::EpicLauncher,
         (true, InstallSource::Steam) => LaunchMethod::SteamLauncher,
-        (true, InstallSource::Manual | InstallSource::Heroic | InstallSource::Lutris) => LaunchMethod::Direct,
+        (true, InstallSource::Manual | InstallSource::Heroic | InstallSource::Lutris) => {
+            LaunchMethod::Direct
+        }
     }
 }
 

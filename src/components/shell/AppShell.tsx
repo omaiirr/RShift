@@ -12,7 +12,6 @@ import { CommandPalette } from "./CommandPalette";
 import { FxBridge } from "./FxBridge";
 import { Sidebar } from "./Sidebar";
 import { TitleBar } from "./TitleBar";
-import { UpdateDialog } from "./UpdateDialog";
 import { WelcomeDialog } from "./WelcomeDialog";
 
 export function AppShell() {
@@ -53,7 +52,6 @@ export function AppShell() {
         </main>
         {focusMode ? null : <ActiveModsPanel />}
         <WelcomeDialog />
-        <UpdateDialog />
       </div>
       <CommandPalette />
       <Toaster />

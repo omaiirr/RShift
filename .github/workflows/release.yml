@@ -1,9 +1,8 @@
 name: Release
 
 # Push a tag `vX.Y.Z` (matching the version in src-tauri/tauri.conf.json,
-# src-tauri/Cargo.toml and package.json) to build the signed Windows
-# installer and a draft GitHub release. Publishing the draft makes the
-# installed apps update themselves (they read latest.json from it).
+# src-tauri/Cargo.toml and package.json) to build the Linux .deb/AppImage
+# and a draft GitHub release. Publish the draft to make it public.
 on:
   push:
     tags:
@@ -14,14 +13,22 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
-  windows:
+  linux:
     permissions:
       contents: write
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
-      - uses: oven-sh/setup-bun@v2
+      - name: Install Tauri prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev libssl-dev librsvg2-dev libayatana-appindicator3-dev
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -29,16 +36,13 @@ jobs:
         with:
           workspaces: "./src-tauri -> target"
 
-      - name: Install frontend dependencies
-        run: bun install --frozen-lockfile
+      - run: npm ci
 
       # Releases are the public edition only: no `personal` feature, no
-      # ALXS_EDITION, no MMR code in the bundle (docs/PERSONAL_EDITION.md).
+      # MMR code in the bundle (docs/PERSONAL_EDITION.md).
       - name: Public edition guard
-        shell: bash
         run: |
-          if [ -n "${ALXS_EDITION:-}" ]; then echo "::error::ALXS_EDITION must not be set for a release"; exit 1; fi
-          bun run build
+          npm run build
           if grep -rlE "personal://ratings|mmr_lookup|ratings_state|tracker\.(gg|network)" dist; then
             echo "::error::personal edition code found in the public bundle"
             exit 1
@@ -48,25 +52,17 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          tauriScript: bunx tauri
+          tauriScript: npx tauri
           tagName: v__VERSION__
-          releaseName: "ALXS-RL-Mod v__VERSION__"
+          releaseName: "RShift v__VERSION__"
           releaseBody: |
-            Download the **`_x64-setup.exe`** installer below and run it (Windows, Epic Games version of Rocket League).
-            Already installed? The app updates itself.
+            **RShift v__VERSION__** — Rocket League item swaps on Linux (Epic via Heroic/Steam/Wine).
 
-            See the [README](https://github.com/ALXS-GitHub/ALXS-RL-Mod#readme) for keys.txt and the FAQ.
+            Download the `.deb` or AppImage below. The `.deb` needs `libwebkit2gtk-4.1`, `libgtk-3`, `libsoup3`.
+
+            First launch: click *Download keys* to enable swaps. No auto-updater — grab new versions here.
+
+            See the [README](https://github.com/omaiirr/RShift#readme) for details. GPL-3.0-or-later, fork of ALXS-RL-Mod (see NOTICE.md).
           releaseDraft: true
           prerelease: false
-          includeUpdaterJson: true
-
-      - name: Public binary guard
-        shell: bash
-        run: |
-          if grep -c "api.tracker.gg" src-tauri/target/release/alxs-rl-mod.exe; then
-            echo "::error::the released binary contains the personal edition"
-            exit 1
-          fi

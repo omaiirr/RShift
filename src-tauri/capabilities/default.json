@@ -50,7 +50,6 @@
       ]
     },
     "os:default",
-    "process:allow-restart",
-    "updater:default"
+    "process:allow-restart"
   ]
 }

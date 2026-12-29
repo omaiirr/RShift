@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Option 4: right-shift key shape (wide key) -->
+  <rect width="512" height="512" rx="96" fill="#08090d"/>
+  <rect x="52" y="150" width="408" height="212" rx="44" fill="#232733"/>
+  <rect x="52" y="150" width="408" height="212" rx="44" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>
+  <g fill="#f4f4f7">
+    <path d="M150 256 L232 186 L232 222 L288 222 L288 290 L232 290 L232 326 Z"/>
+  </g>
+  <text x="330" y="290" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="bold" fill="#f4f4f7" text-anchor="middle">SHIFT</text>
+  <rect x="110" y="386" width="292" height="14" rx="7" fill="#7c6cff"/>
+</svg>
